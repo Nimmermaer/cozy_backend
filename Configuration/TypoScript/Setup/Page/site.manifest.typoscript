@@ -24,7 +24,7 @@ site\.webmanifest {
                 "theme_color":"{$pages.browser.color}",
                 "background_color":"{$pages.browser.color}",
                 "display":"standalone",
-                "start_url": "/site.mobile"
+                "start_url": "/"
             )
 
             # Insert available icon sizes here

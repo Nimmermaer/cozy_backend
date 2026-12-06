@@ -123,10 +123,6 @@ backend UI styling to new configuration paradigms and lightweight content elemen
 
 ---
 
-## VAPID 
-
-https://vapidkeys.com/ 
-
 ## License
 
 MIT
