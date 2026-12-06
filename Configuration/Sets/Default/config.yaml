@@ -3,3 +3,4 @@ label: Cozy Backend
 dependencies:
   0: typo3/fluid-styled-content
   1: typo3/email
+  2: typo3/seo-sitemap
