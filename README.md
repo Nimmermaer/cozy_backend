@@ -46,34 +46,6 @@ Modern content element development without Extbase:
 - Use of DataProcessors for flexible data preparation.
 
 
-### 5. AI support: core-first recipes and a Claude skill
-AI assistants tend to build new content elements, Extbase plugins or XCLASSes for editor wishes that
-TYPO3 already solves with configuration. This extension ships its examples as **machine-readable recipes**
-plus a **Claude skill** that makes the assistant check the core solution first.
-
-```
-Resources/Private/Ai/cozy-backend/
-  SKILL.md                  # workflow, priorities, anti-patterns
-  recipes/_decision-tree.md # editor need -> recipe
-  recipes/*.md              # one recipe per pattern, with frontmatter and example paths
-```
-
-Use the skill in a project (Claude Code):
-
-```
-mkdir -p .claude/skills
-ln -s ../../vendor/mblunck/cozy-backend/Resources/Private/Ai/cozy-backend .claude/skills/cozy-backend
-```
-
-Check the recipes (frontmatter, ids, example paths, decision tree; also runs in CI):
-
-```
-composer install
-vendor/bin/phpunit
-```
-
-[stefanfroemken/changelog-mcp](https://github.com/froemken/changelog-mcp) searches the TYPO3 core
-changelogs (`search_changelogs`); the skill uses it, if available, to verify the version notes of the recipes.
 
 ## Technical Highlights
 
