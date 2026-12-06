@@ -5,14 +5,15 @@
 	"license": [
 		"GPL-2.0-or-later"
 	],
+	"version": "14.0.0",
 	"require": {
 		"php": "^8.2",
-		"typo3/cms-core": "^14.0",
-		"praetorius/vite-asset-collector": "*"
+		"typo3/cms-core": "^14.3",
+		"praetorius/vite-asset-collector": "^2.0"
 	},
 	"require-dev": {
-		"helmich/typo3-typoscript-lint": "dev-master",
-		"symfony/translation": "*"
+		"helmich/typo3-typoscript-lint": "^3.3",
+		"symfony/translation": "^7.0"
 	},
 	"autoload": {
 		"psr-4": {
@@ -21,7 +22,10 @@
 	},
 	"extra": {
 		"typo3/cms": {
-			"extension-key": "cozy_backend"
+			"extension-key": "cozy_backend",
+			"Package": {
+				"providesPackages": {}
+			}
 		}
 	},
 	"scripts": {

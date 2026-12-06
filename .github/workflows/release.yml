@@ -1,0 +1,102 @@
+# Creates a GitHub release when a version tag (e.g. 13.1.0) is pushed.
+#
+# Versioning rule of this extension: the major version equals the supported
+# TYPO3 major version. The workflow refuses to publish a release if the tag
+# and the version in composer.json (or ext_emconf.php) disagree.
+name: Release
+
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check version consistency
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          MAJOR="${TAG%%.*}"
+
+          # TYPO3 >= 14.2 reads the version from composer.json (Deprecation #108345),
+          # older lines keep it in ext_emconf.php. Either way it must match the tag.
+          if jq -e 'has("version")' composer.json > /dev/null; then
+            SOURCE=composer.json
+            VERSION=$(jq -r '.version' composer.json)
+          else
+            SOURCE=ext_emconf.php
+            VERSION=$(php -r '$_EXTKEY = "cozy_backend"; include "ext_emconf.php"; echo $EM_CONF[$_EXTKEY]["version"] ?? "";')
+          fi
+          if [ "$VERSION" != "$TAG" ]; then
+            echo "::error file=$SOURCE::version is '$VERSION', tag is '$TAG'."
+            exit 1
+          fi
+
+          CORE_CONSTRAINT=$(jq -r '.require["typo3/cms-core"] // ""' composer.json)
+          CORE_MAJOR=$(echo "$CORE_CONSTRAINT" | grep -oE '[0-9]+' | head -n1 || true)
+          if [ "$CORE_MAJOR" != "$MAJOR" ]; then
+            echo "::error file=composer.json::typo3/cms-core is '$CORE_CONSTRAINT', but tag major is $MAJOR."
+            exit 1
+          fi
+
+      - name: Build release notes
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          MAJOR="${TAG%%.*}"
+
+          # Previous release of the same TYPO3 major, e.g. 13.0.0 for 13.1.0.
+          PREVIOUS=$(git tag -l "${MAJOR}.*" --sort=-v:refname | grep -vx "$TAG" \
+            | while read -r t; do [ "$(printf '%s\n%s\n' "$t" "$TAG" | sort -V | tail -n1)" = "$TAG" ] && echo "$t" && break; done || true)
+          RANGE="$TAG"
+          [ -n "$PREVIOUS" ] && RANGE="${PREVIOUS}..${TAG}"
+
+          section() {
+            local title="$1" pattern="$2" lines
+            lines=$(git log --no-merges --format='- %s (%h)' "$RANGE" | grep -E "$pattern" || true)
+            [ -n "$lines" ] && printf '### %s\n\n%s\n\n' "$title" "$lines" >> notes.md
+            return 0
+          }
+
+          {
+            echo "TYPO3 ${MAJOR} LTS"
+            echo
+            echo '```'
+            echo "composer req mblunck/cozy-backend:^${TAG} --dev"
+            echo '```'
+            echo
+          } > notes.md
+          section 'Breaking'  '^- \[!!!\]'
+          section 'Features'  '^- \[FEATURE\]'
+          section 'Bugfixes'  '^- \[(BUGFIX|SECURITY)\]'
+          section 'Tasks'     '^- \[(TASK|DOCS)\]'
+          section 'Other'     '^- [^[]'
+          if [ -n "$PREVIOUS" ]; then
+            echo "**Full changelog:** https://github.com/${GITHUB_REPOSITORY}/compare/${PREVIOUS}...${TAG}" >> notes.md
+          fi
+          cat notes.md
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          HIGHEST=$(git tag -l '[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n1)
+          # A patch for an older TYPO3 line must not become "Latest".
+          LATEST=false
+          [ "$HIGHEST" = "$TAG" ] && LATEST=true
+          gh release create "$TAG" \
+            --verify-tag \
+            --title "$TAG" \
+            --notes-file notes.md \
+            --latest="$LATEST"
