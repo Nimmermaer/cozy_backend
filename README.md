@@ -43,23 +43,18 @@ Innovative use of PHP 8 features within TYPO3:
 - **Custom Attributes:** Using PHP Attributes (e.g., `#[TrackExport]`) to annotate controller actions.
 - **Tracking Interceptor:** A PSR-14 EventListener that uses Reflection to detect attributes and trigger asynchronous tasks.
 
-### 5. PDF Generation (headless Chrome)
-Integrated PDF export functionality:
-- Uses `chrome-php/chrome` to render high-quality PDFs from Fluid templates.
-- Demonstrates service-based architecture for complex rendering tasks.
-
-### 6. Web Push Notifications
+### 5. Web Push Notifications
 Modern communication channel integration:
 - Implements Web Push notifications using `minishlink/web-push`.
 - Custom PSR-15 Middleware for handling subscription endpoints.
 - Integration with Service Workers for frontend notifications.
 
-### 7. Asynchronous Processing (Message Queue)
+### 6. Asynchronous Processing (Message Queue)
 Example of background task handling:
 - Uses the TYPO3/Symfony Messenger integration for asynchronous logging and tracking.
 - Demonstrates how to dispatch and handle messages in a clean, decoupled way.
 
-### 8. Lightweight Content Elements
+### 7. Lightweight Content Elements
 Modern content element development without Extbase:
 - TCA-only content elements.
 - Pure Fluid-based rendering for maximum performance.
@@ -70,7 +65,6 @@ Modern content element development without Extbase:
 
 - **PHP 8.5+** features (Attributes, Arrow Functions, etc.).
 - **TYPO3 v14** Core APIs (SiteSets, Event API, Messenger).
-- **Headless Chrome** integration for PDF rendering.
 - **Web Push** protocol implementation.
 - **Vite** integration for modern frontend asset handling.
 

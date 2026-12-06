@@ -10,7 +10,7 @@ use Attribute;
 class TrackExport
 {
     public function __construct(
-        public string $description = 'PDF Export'
+        public string $description = 'Export'
     ) {
     }
 }

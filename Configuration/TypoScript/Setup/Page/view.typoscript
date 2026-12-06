@@ -64,9 +64,3 @@ page {
   }
 }
 
-[request && traverse(request.getQueryParams(), 'pdf') == 1]
-  page {
-    includeJSFooter.main.inline = 1
-    includeCSS.main.inline = 1
-  }
-[END]

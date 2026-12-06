@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use Mblunck\CozyBackend\Controller\ExportPdfController;
 use Mblunck\CozyBackend\Controller\JsonNewsController;
 use Mblunck\CozyBackend\Hooks\Datahandler;
 use TYPO3\CMS\Core\Core\Environment;
@@ -41,15 +40,6 @@ ExtensionUtility::configurePlugin(
     []
 );
 
-ExtensionUtility::configurePlugin(
-    'cozy_backend',
-    'download',
-    [
-        ExportPdfController::class => 'download',
-    ],
-    []
-);
 $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processDatamapClass'][] =
     Datahandler::class;
 
-$GLOBALS['TYPO3_CONF_VARS']['FE']['cacheHash']['excludedParameters'][] = 'pdf';
