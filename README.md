@@ -18,42 +18,107 @@ composer req mblunck/cozy-backend --dev
 
 ---
 
-## Key Features
+## Examples: implementation and result in the backend
 
-### 1. Modern Configuration via SiteSets
-Introduced in TYPO3 v13.1, **SiteSets** allow for a cleaner, more modular configuration:
-- Centralized setup and reusable configuration.
-- Simplified management of PageTS, UserTS, and TypoScript.
-- Better separation of concerns in global project architecture.
-- Route enhancers shipped with the set in `route-enhancers.yaml` (TYPO3 14.1+), merged into every site that depends on it.
+Every example names **where you see it** in the backend and **how it is built**.
+Module names follow TYPO3 14 (*Content > Layout* was *Web > Page*, *Content > Records* was *Web > List*).
+Activate the **Cozy Backend** site set in your site first.
 
-### 2. TypoScript `PAGEVIEW` Syntax
-Demonstrates the modern way of page rendering:
-- Usage of the new `PAGEVIEW` content object.
-- Clean and readable TypoScript configuration.
-- Modular setup ready for modern TYPO3 projects.
+### Editing forms
 
-### 3. Advanced Backend Customization
-Shows how to tailor the TYPO3 Backend without relying on outdated patterns:
-- **Backend UI:** Custom color schemes, logos, and login screen adjustments.
-- **EventListeners:** Extending the PageLayout and other core components using the PSR-14 Event API (no XCLASS required).
-- **PageTS/UserTS:** Pre-filling content elements and streamlining editor workflows.
+**Fields hidden, renamed, options changed**
+- *See it:* edit a *Text & Media* element: image width/height, start/stop and several appearance fields are gone, labels differ only for this type, the *Layout* select has new options.
+- *Built with:* page TSconfig `TCEFORM` – `Configuration/TsConfig/Page/TCEFORM.tsconfig`. Labels are given both as plain strings and as `LLL:` references on purpose.
 
-### 4. Lightweight Content Elements
-Modern content element development without Extbase:
-- TCA-only content elements.
-- Pure Fluid-based rendering for maximum performance.
-- Use of DataProcessors for flexible data preparation.
+**Pre-filled fields**
+- *See it:* create a new content element or page: header, bodytext, abstract, keywords and author already have values.
+- *Built with:* page TSconfig `TCAdefaults` (`Configuration/TsConfig/Page/TCAdefaults.tsconfig`); the header and the abstract come from site settings and can be changed per site without code.
 
+**Copying without "(copy)" and without hiding**
+- *See it:* copy a page or a content element: the title stays unchanged and the copy stays visible.
+- *Built with:* page TSconfig `TCEMAIN` – `Configuration/TsConfig/Page/TCEMAIN.tsconfig`.
 
-### 5. Favicons maintainable in the backend
-Favicons are rendered by a readable Fluid template (`Resources/Private/PageView/Head/Favicons.fluid.html`),
-included as `FLUIDTEMPLATE` in `page.headerData`:
-- The folder comes from the site setting `page.favicons.path`, which admins and integrators change in the backend (Site Settings).
-- Default: the versioned icons in `EXT:cozy_backend/Resources/Public/Icons/`.
-- Custom icons: upload them with the same file names and set e.g. `FAL:1:/favicons/` – since TYPO3 14, `f:uri.resource` resolves `FAL:` identifiers.
-- The web manifest lists its icons from the same folder; no static routes are needed.
+### Content elements
 
+**New content element wizard with presets**
+- *See it:* *Content > Layout*, "+ Content": tab *Cozy Backend* with "Text links Bild rechts" (a *Text & Images* element with layout, image position and header already set) and *Element Liste* with a preset sorting.
+- *Built with:* `mod.wizards.newContentElement` – `Configuration/TsConfig/Page/Mod/Wizard/`.
+
+**Double text** – two rich text columns
+- *See it:* content element *Element mit zwei Textblöcken*: two RTE fields side by side.
+- *Built with:* TCA only, no Extbase: `addRecordType()` with `columnsOverrides` for the RTE (`Configuration/TCA/Overrides/220-tt_content-content-type-doubletext.php`), rendering via `lib.contentElement` and `Resources/Private/Templates/DoubleText.fluid.html`.
+
+**Slider – only allowed in one column**
+- *See it:* with the *Sidebar* backend layout, the header column accepts only *Slider* elements.
+- *Built with:* `allowedContentTypes` in the backend layout (`Configuration/TsConfig/Page/Mod/WebLayout/BackendLayouts/Sidebar.tsconfig`), rendering with the Fluid components `molecules.slider` and `atoms.slide`.
+
+**Element List plugin**
+- *See it:* plugin *Element Liste*: in the FlexForm choose a sorting and a page; the frontend shows the elements with pagination.
+- *Built with:* `registerPlugin()` with a FlexForm (`Configuration/FlexForms/cozy_backend_list.xml`); the sorting options come from an items processor (`Classes/Processors/SortingItemsProcessor.php`); the page field uses `relationship = manyToOne`, so the Record API returns one page record. Rendering: `Classes/UserFunc/ElementListUserFunc.php` and the component `molecules.pagination`.
+
+**Layout variants without a new content element**
+- *See it:* *Text & Media*, field *Layout*: "Tolles Layout", "Super Layout", "Ganz anderes Layout" render completely different markup.
+- *Built with:* `TCEFORM.tt_content.layout.addItems` plus a TypoScript `CASE` on `layout` (`Configuration/TypoScript/Setup/CaseElement.typoscript`), templates in `Resources/Private/Templates/Shorthand/`.
+
+### Layout module and page tree
+
+**Backend layouts per user group**
+- *See it:* page properties, *Backend Layout*: *Default* for everybody, *Sidebar* only for members of backend user group uid 1.
+- *Built with:* backend layouts in page TSconfig with a condition – `Configuration/TsConfig/Page/Mod/WebLayout/BackendLayouts.tsconfig`.
+
+**Page properties in the Layout module**
+- *See it:* *Content > Layout*: cards with title, SEO data and images above the content; the buttons open only the matching fields in the contextual editor.
+- *Built with:* PSR-14 `ModifyPageLayoutContentEvent` (`Classes/EventListener/PageModulePreviewEventListener.php`), `Classes/Renderer/PagePropertiesRenderer.php` and the ViewHelper `link.contextualEditRecord`.
+
+**Own preview for text elements**
+- *See it:* a *Text* element in *Content > Layout* shows a custom preview with a debug dump of all available variables (intended, to show what a preview can use).
+- *Built with:* backend template override via page TSconfig `templates` (`Configuration/TsConfig/Page/templates.tsconfig`) and `Resources/Private/Backend/Partials/PageLayout/Record/text/Preview.fluid.html`.
+
+**Custom page type**
+- *See it:* page tree: page type *Custom Type* (doktype 51) with its own icon, also in the drag area above the tree.
+- *Built with:* a PHP enum (`Classes/Enum/Doktype.php`), TCA (`Configuration/TCA/Overrides/pages.php`), icon registration (`Configuration/Icons.php`) and a PSR-14 listener that adds the type to the drag area via user TSconfig (`Classes/EventListener/BeforeLoadedUserTsConfigEventListener.php`).
+
+**Page tree and modules for users**
+- *See it:* page ids next to the titles, coloured page labels, the *Reports* module is hidden.
+- *Built with:* user TSconfig `options` – `Configuration/TsConfig/User/options.tsconfig`.
+
+### Other modules
+
+- **Info module:** own field sets "Custom Fields" and a translated one in the page tree overview – `mod.web_info.fieldDefinitions` (`Configuration/TsConfig/Page/Mod/WebInfo/Configuration.tsconfig`).
+- **Records module:** website users and groups cannot be created – `mod.web_list.deniedNewTables` (`Configuration/TsConfig/Page/Mod/WebList/Configuration.tsconfig`).
+- **Recycler:** two records per page, final deletion allowed – user TSconfig `mod.recycler` (`Configuration/TsConfig/User/Mod/Recycler/Configuration.tsconfig`).
+
+### Branding
+
+**Login screen and backend look**
+- *See it:* login screen with own logo, background image, highlight colour and footnote; backend favicon; a different backend stylesheet in Development and Production context.
+- *Built with:* extension configuration of `backend` and `BE.stylesheets` – `ext_localconf.php`, `Resources/Public/Backend/`.
+
+### Site configuration
+
+**Site settings instead of TypoScript constants**
+- *See it:* *Sites* module, *Settings* of the site: category *Cozy Backend* with defaults for content, pages, web manifest and favicons.
+- *Built with:* `Configuration/Sets/Default/settings.definitions.yaml`; values are used in TSconfig and TypoScript as `{$name}`.
+
+**Extra field in the site configuration**
+- *See it:* *Sites* module, edit the site: tab *Extended* with the field *Manifest description*.
+- *Built with:* `Configuration/SiteConfiguration/Overrides/sites.php`. The field only shows how to extend the form; it is not used in the output.
+
+**Route enhancers shipped with the set** (TYPO3 14.1+)
+- *See it:* `/site.webmanifest` works on every site that uses the set, without an entry in the site's `config.yaml`.
+- *Built with:* `Configuration/Sets/Default/route-enhancers.yaml`.
+
+**Favicons maintainable in the backend**
+- *See it:* change the site setting *Favicon folder* to e.g. `FAL:1:/favicons/` – favicons and web manifest icons come from fileadmin.
+- *Built with:* a readable Fluid template (`Resources/Private/PageView/Head/Favicons.fluid.html`) included as `FLUIDTEMPLATE` in `page.headerData`; since TYPO3 14, `f:uri.resource` resolves `FAL:` identifiers.
+
+### Frontend
+
+**PAGEVIEW and Fluid components with design tokens**
+- *See it:* the frontend of a page: navigation, content, buttons in the brand colour of the design tokens.
+- *Built with:* `PAGEVIEW` (`Configuration/TypoScript/Setup/Page/view.typoscript`, `Resources/Private/PageView/`); components registered by configuration (`Configuration/Fluid/ComponentCollections.php`, TYPO3 14.1+) and used with the global prefix `cozybackend:`; design tokens from the Figma export (`Resources/Private/DesignTokens/designTokens.json`) via `Classes/EventListener/DesignTokensComponentListener.php`.
+
+---
 
 ## Technical Highlights
 
