@@ -24,13 +24,12 @@
                         </div>
 
                         <f:if condition="{data.header_link}">
-                            <f:link.typolink parameter="{data.header_link}">
-                                <cozybackend:atoms.button
+                            <cozybackend:atoms.button
                                     variant="primary"
                                     size="md"
                                     text="{data.subheader}"
+                                    link="{data.header_link}"
                                 />
-                            </f:link.typolink>
                         </f:if>
                     </div>
                 </div>

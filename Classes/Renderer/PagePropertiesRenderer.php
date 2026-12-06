@@ -6,22 +6,21 @@ namespace Mblunck\CozyBackend\Renderer;
 
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Backend\View\BackendViewFactory;
-use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 use TYPO3\CMS\Core\Domain\Repository\PageRepository;
 use TYPO3\CMS\Core\Resource\FileRepository;
 
-class PagePropertiesRenderer
+final class PagePropertiesRenderer
 {
-    private array $imageFields = [
+    private const IMAGE_FIELDS = [
         'twitterImage' => 'twitter_image',
         'facebookImage' => 'og_image',
         'media' => 'media',
     ];
 
     public function __construct(
-        protected readonly BackendViewFactory $backendViewFactory,
-        protected readonly PageRepository $pageRepository,
-        protected readonly FileRepository $fileRepository,
+        private readonly BackendViewFactory $backendViewFactory,
+        private readonly PageRepository $pageRepository,
+        private readonly FileRepository $fileRepository,
     ) {
     }
 
@@ -50,7 +49,7 @@ class PagePropertiesRenderer
 
         $view = $this->backendViewFactory->create($request, ['mblunck/cozy-backend']);
 
-        foreach ($this->imageFields as $variableName => $field) {
+        foreach (self::IMAGE_FIELDS as $variableName => $field) {
             $view->assign(
                 $variableName,
                 $this->fileRepository->findByRelation('pages', $field, (int)$page['uid'])
@@ -61,10 +60,5 @@ class PagePropertiesRenderer
             'returnUrl' => $request->getAttribute('normalizedParams')->getRequestUrl(),
         ]);
         return $view->render('PageProperties');
-    }
-
-    protected function getBackendUser(): BackendUserAuthentication
-    {
-        return $GLOBALS['BE_USER'];
     }
 }

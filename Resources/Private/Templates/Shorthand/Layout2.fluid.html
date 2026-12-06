@@ -22,12 +22,11 @@
 
                     <f:if condition="{data.header_link}">
                         <div class="mt-3">
-                            <f:link.typolink parameter="{data.header_link}">
-                                <cozybackend:atoms.button
+                            <cozybackend:atoms.button
                                     variant="primary"
                                     text="{data.subheader}"
+                                    link="{data.header_link}"
                                 />
-                            </f:link.typolink>
                         </div>
                     </f:if>
                 </div>
