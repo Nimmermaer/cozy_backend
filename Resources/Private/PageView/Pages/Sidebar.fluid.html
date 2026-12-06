@@ -16,7 +16,10 @@
             </header>
         </f:if>
         <div class="row">
-            <div class="col-12">
+            <aside class="col-12 col-lg-4">
+                <f:render arguments="{records: content.sidebar.records}" partial="Content"/>
+            </aside>
+            <div class="col-12 col-lg-8">
                 <f:render arguments="{records: content.main.records}" partial="Content"/>
             </div>
         </div>

@@ -7,9 +7,6 @@ services:
     resource: '../Classes/*'
     exclude: '../Classes/Domain/Model/*'
 
-  Mblunck\CozyBackend\UserFunc\AbstractUserFunc:
-    public: true
-
   Mblunck\CozyBackend\UserFunc\ElementListUserFunc:
     public: true
 

@@ -7,31 +7,44 @@ namespace Mblunck\CozyBackend\UserFunc;
 use Doctrine\DBAL\Exception;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Attribute\AsAllowedCallable;
-use TYPO3\CMS\Core\Collection\LazyRecordCollection;
 use TYPO3\CMS\Core\Context\Context;
 use TYPO3\CMS\Core\Context\Exception\AspectNotFoundException;
-use TYPO3\CMS\Core\Context\Exception\AspectPropertyNotFoundException;
+use TYPO3\CMS\Core\Context\LanguageAspect;
+use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\Database\Query\Restriction\FrontendRestrictionContainer;
 use TYPO3\CMS\Core\Domain\RecordFactory;
+use TYPO3\CMS\Core\Domain\RecordInterface;
 use TYPO3\CMS\Core\Pagination\ArrayPaginator;
 use TYPO3\CMS\Core\Pagination\SimplePagination;
 use TYPO3\CMS\Core\View\ViewFactoryInterface;
-use TYPO3\CMS\Extbase\Persistence\QueryInterface;
 
 final class ElementListUserFunc extends UserFuncHelper
 {
+    /**
+     * Query parameter of the pagination links (Molecules/Pagination component):
+     * tx_cozybackend_list[element]=<content uid>&tx_cozybackend_list[page]=<n>
+     */
+    public const PARAMETER_NAMESPACE = 'tx_cozybackend_list';
+
+    /**
+     * Columns an editor may choose for sorting in the FlexForm (see SortingItemsProcessor).
+     */
+    private const ALLOWED_SORTINGS = ['crdate', 'header'];
+
+    private const ITEMS_PER_PAGE = 3;
+
     public function __construct(
-        private readonly ViewFactoryInterface $viewFactory,
+        ViewFactoryInterface $viewFactory,
         private readonly ConnectionPool $connectionPool,
         private readonly Context $context,
         private readonly RecordFactory $recordFactory,
     ) {
-        parent::__construct($this->viewFactory);
+        parent::__construct($viewFactory);
     }
 
     /**
      * @throws AspectNotFoundException
-     * @throws AspectPropertyNotFoundException
      * @throws Exception
      */
     #[AsAllowedCallable]
@@ -41,58 +54,91 @@ final class ElementListUserFunc extends UserFuncHelper
         // @extensionScannerIgnoreLine
         $record = $this->recordFactory->createResolvedRecordFromDatabaseRow('tt_content', $cObj->data);
 
-        $settings = $record->get('pi_flexform')->get('settings');
-        $currentPageNumber = 1;
-        $paginator = new ArrayPaginator($this->getElements($settings), $currentPageNumber, 3);
-        $pagination = new SimplePagination($paginator);
+        $flexForm = $record->has('pi_flexform') ? $record->get('pi_flexform') : null;
+        $settings = $flexForm?->has('settings') ? (array)$flexForm->get('settings') : [];
+
+        $paginator = new ArrayPaginator(
+            $this->getElements($settings),
+            $this->getCurrentPageNumber($request, $record->getUid()),
+            self::ITEMS_PER_PAGE
+        );
         $view = $this->getView($request);
         $view->assignMultiple([
             'data' => $record,
-            'paginator' => $pagination,
+            'paginator' => $paginator,
+            'pagination' => new SimplePagination($paginator),
         ]);
 
         return $view->render($conf['templateName']);
     }
 
     /**
+     * The page number only applies to the element whose uid is in the link,
+     * so several lists on one page paginate independently.
+     */
+    private function getCurrentPageNumber(ServerRequestInterface $request, int $contentUid): int
+    {
+        $arguments = $request->getQueryParams()[self::PARAMETER_NAMESPACE] ?? [];
+        if (!is_array($arguments) || (int)($arguments['element'] ?? 0) !== $contentUid) {
+            return 1;
+        }
+        return max(1, (int)($arguments['page'] ?? 1));
+    }
+
+    /**
      * @throws AspectNotFoundException
-     * @throws AspectPropertyNotFoundException
      * @throws Exception
      */
-    private function getElements(array $settings = []): array
+    private function getElements(array $settings): array
     {
+        $queryBuilder = $this->connectionPool->getQueryBuilderForTable('tt_content');
+        // deleted, hidden, starttime, endtime, fe_group and workspaces
+        $queryBuilder->setRestrictions(new FrontendRestrictionContainer($this->context));
+        $queryBuilder->select('*')->from('tt_content');
 
-        $connectionPool = $this->connectionPool->getConnectionForTable('tt_content');
-        $identifiers = [
-            'deleted' => 0,
-            'hidden' => 0,
-        ];
-
+        /** @var LanguageAspect $languageAspect */
         $languageAspect = $this->context->getAspect('language');
-        if ($languageAspect > 0) {
-            $identifiers += [
-                'sys_language_uid' => $languageAspect->get('id'),
-            ];
-        }
-        /** @var LazyRecordCollection $lazyRecord */
-        $lazyRecord = $settings['singlePid'];
-        if (array_key_exists('singlePid', $settings) && (string) $lazyRecord > 0) {
-            $identifiers += [
-                'pid' => (string) $lazyRecord,
-            ];
+        $queryBuilder->andWhere(
+            $queryBuilder->expr()->eq(
+                'sys_language_uid',
+                $queryBuilder->createNamedParameter($languageAspect->getContentId(), Connection::PARAM_INT)
+            )
+        );
+
+        $singlePid = $this->getPageUid($settings['singlePid'] ?? null);
+        if ($singlePid > 0) {
+            $queryBuilder->andWhere(
+                $queryBuilder->expr()->eq('pid', $queryBuilder->createNamedParameter($singlePid, Connection::PARAM_INT))
+            );
         }
 
-        $sorting = [];
-        if (array_key_exists('sorting', $settings)) {
-            $sorting = [
-                $settings['sorting'] => QueryInterface::ORDER_ASCENDING,
-            ];
+        $sorting = (string)($settings['sorting'] ?? '');
+        if (in_array($sorting, self::ALLOWED_SORTINGS, true)) {
+            $queryBuilder->orderBy($sorting, 'ASC');
+        } else {
+            $queryBuilder->orderBy('pid')->addOrderBy('sorting');
         }
-        return $connectionPool->select(
-            ['*'],
-            'tt_content',
-            $identifiers,
-            orderBy: $sorting,
-        )->fetchAllAssociative();
+
+        return $queryBuilder->executeQuery()->fetchAllAssociative();
+    }
+
+    /**
+     * The group field arrives resolved (a collection of page records) or raw ("12" / "pages_12").
+     */
+    private function getPageUid(mixed $value): int
+    {
+        if (is_iterable($value)) {
+            foreach ($value as $page) {
+                return $page instanceof RecordInterface ? $page->getUid() : $this->getPageUid($page);
+            }
+            return 0;
+        }
+        if ($value instanceof RecordInterface) {
+            return $value->getUid();
+        }
+        if (is_string($value)) {
+            $value = preg_replace('/^pages_/', '', explode(',', $value)[0]);
+        }
+        return is_numeric($value) ? (int)$value : 0;
     }
 }
