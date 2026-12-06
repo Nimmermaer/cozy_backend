@@ -40,17 +40,9 @@
         <source>Cozy Backend default settings for content elements</source>
         <target>Cozy Backend Default Einstellungen für Seiteninhalte</target>
       </trans-unit>
-      <trans-unit id="settings.componentsPath">
-        <source>Component Path</source>
-        <target>Komponenten-Pfad</target>
-      </trans-unit>
       <trans-unit id="settings.backendPath">
         <source>Backend Path</source>
         <target>Backend Path</target>
-      </trans-unit>
-      <trans-unit id="settings.designTokens">
-        <source>Design Token Path</source>
-        <target>Design-Token-Pfad</target>
       </trans-unit>
       <trans-unit id="settings.tt_content.default.header">
         <source>Default text for content elements</source>
