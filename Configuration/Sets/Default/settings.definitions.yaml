@@ -27,6 +27,11 @@ settings:
     category: CozyBackend.defaults.pages
     type: string
     default: 'Hier kommt ein Abstrakt'
+  page.favicons.path:
+    category: CozyBackend.meta
+    description: 'Folder with the favicons. Custom icons: upload them in the backend with the same file names and set e.g. FAL:1:/favicons/'
+    type: string
+    default: 'EXT:cozy_backend/Resources/Public/Icons/'
   pages.browser.color:
     category: CozyBackend.defaults.pages
     type: color
@@ -39,10 +44,6 @@ settings:
     type: string
     default: 'CozyB'
     category: CozyBackend.webmanifest
-  page.webmanifest.icons.file.prefix:
-    type: string
-    default: 'android-chrome-'
-    category: CozyBackend.webmanifest
   page.webmanifest.theme_color:
     type: color
     default: '#ffffff'
@@ -50,10 +51,6 @@ settings:
   page.webmanifest.background_color:
     type: color
     default: '#ffffff'
-    category: CozyBackend.webmanifest
-  page.webmanifest.icons.file.type:
-    type: string
-    default: 'png'
     category: CozyBackend.webmanifest
   page.webmanifest.scope:
     type: string

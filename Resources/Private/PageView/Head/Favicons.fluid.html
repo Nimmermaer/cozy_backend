@@ -1,0 +1,19 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Favicons and web app meta tags, included as FLUIDTEMPLATE in page.headerData.
+
+    {faviconPath} comes from the site setting page.favicons.path:
+    - default: EXT:cozy_backend/Resources/Public/Icons/ (versioned)
+    - custom:  FAL:1:/favicons/ (files uploaded in the backend, same file names)
+</f:comment>
+<link rel="icon" href="{f:uri.resource(path: '{faviconPath}favicon.ico')}" sizes="any" />
+<link rel="icon" type="image/png" sizes="16x16" href="{f:uri.resource(path: '{faviconPath}favicon-16x16.png')}" />
+<link rel="icon" type="image/png" sizes="32x32" href="{f:uri.resource(path: '{faviconPath}android-chrome-32x32.png')}" />
+<link rel="icon" type="image/png" sizes="48x48" href="{f:uri.resource(path: '{faviconPath}android-chrome-48x48.png')}" />
+<link rel="icon" type="image/png" sizes="144x144" href="{f:uri.resource(path: '{faviconPath}android-chrome-144x144.png')}" />
+<link rel="icon" type="image/png" sizes="192x192" href="{f:uri.resource(path: '{faviconPath}android-chrome-192x192.png')}" />
+<link rel="apple-touch-icon" sizes="180x180" href="{f:uri.resource(path: '{faviconPath}apple-touch-icon.png')}" />
+<link rel="mask-icon" href="{f:uri.resource(path: '{faviconPath}safari-pinned-tab.svg')}" color="{themeColor}" />
+<meta name="theme-color" content="{themeColor}" />
+<link rel="manifest" href="/site.webmanifest" />
+</html>

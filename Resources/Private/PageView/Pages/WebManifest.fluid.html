@@ -1,10 +1,7 @@
 <html data-namespace-typo3-fluid="true" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
 <f:spaceless>
     <f:alias map="{lb: '{', rb: '}', webmanifest: site.settings.page.webmanifest}">
-        <f:variable name="imageMimeType"><f:switch expression="{webmanifest.icons.file.type}"><f:case value="ico">image/vnd.microsoft.icon</f:case><f:case value="jpg">image/jpeg</f:case><f:case value="svg">image/svg+xml</f:case><f:defaultCase>image/{webmanifest.icons.file.type}</f:defaultCase></f:switch></f:variable>
-        <f:variable name="totalIcons" value="0" />
-        <f:for each="{site.configuration.routes}" as="r"><f:if condition="{r.type} == 'asset'"><f:variable name="totalIcons" value="{totalIcons + 1}" /></f:if></f:for>
-        <f:variable name="currentIcon" value="0" />
+        <f:variable name="iconSizes" value="{0: 72, 1: 144, 2: 192, 3: 384, 4: 512}" />
         {lb}
         "name": "{webmanifest.name}",
         "short_name": "{webmanifest.short_name}",
@@ -14,12 +11,12 @@
         "theme_color": "{webmanifest.theme_color}",
         "background_color": "{webmanifest.background_color}",
         "icons": [
-        <f:for each="{site.configuration.routes}" as="value"><f:if condition="{value.type} == 'asset'"><f:variable name="currentIcon" value="{currentIcon + 1}" />
+        <f:for each="{iconSizes}" as="size" iteration="i"><f:variable name="iconPath">{site.settings.page.favicons.path}android-chrome-{size}x{size}.png</f:variable>
             {lb}
-            "src": "/{value.route}",
-            "type": "{imageMimeType}",
-            "form_factor": "narrow"
-            {rb}<f:if condition="{currentIcon} < {totalIcons}">,</f:if></f:if></f:for>
+            "src": "{f:uri.resource(path: iconPath)}",
+            "sizes": "{size}x{size}",
+            "type": "image/png"
+            {rb}<f:if condition="{i.isLast}"><f:else>,</f:else></f:if></f:for>
         ]
         {rb}
     </f:alias>
