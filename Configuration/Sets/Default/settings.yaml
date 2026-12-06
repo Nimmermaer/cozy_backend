@@ -15,6 +15,8 @@ page:
     viewport: 'width=device-width, initial-scale=1'
     robots: 'index,follow'
 
+# Example values to show how a set presets TypoScript settings.
+# Every site can override them in its own settings (backend: Site Settings).
 config:
   no_cache: '0'
   removeDefaultJS: '0'
@@ -27,7 +29,5 @@ email:
   format: both
   templateRootPaths:
     - 'EXT:cozy_backend/Resources/Private/Email/Templates/'
-  layoutRootPaths:
-    - 'EXT:cozy_backend/Resources/Private/Email/Layouts/'
   partialRootPaths:
     - 'EXT:cozy_backend/Resources/Private/Email/Partials/'
