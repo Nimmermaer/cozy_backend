@@ -19,7 +19,6 @@ export default defineConfig({
     rollupOptions: {
       input: {
         'main': resolve(__dirname, 'Resources/Private/Assets/JavaScript/main.js'),
-        'custom': resolve(__dirname, 'Resources/Private/Assets/JavaScript/custom.js')
       },
 
       output: {
@@ -36,14 +35,6 @@ export default defineConfig({
           // Fallback für Bilder/Fonts
           return 'Assets/[name][extname]';
         }
-      },
-
-      onwarn(warning, warn) {
-        // Ignoriere Eval-Warnungen von htmx
-        if (warning.code === 'EVAL' && warning.id?.includes('htmx.org')) {
-          return;
-        }
-        warn(warning);
       },
     }
   }
