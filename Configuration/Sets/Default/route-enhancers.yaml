@@ -1,0 +1,14 @@
+# Route enhancers of the Cozy Backend set (TYPO3 >= 14.1, Feature #107837).
+#
+# Enhancers of all sets a site depends on are merged in dependency order;
+# the site configuration itself can still override every key.
+# The core set typo3/seo-sitemap already maps sitemap.xml in PageTypeSuffix,
+# so only the page types of this extension are added here.
+routeEnhancers:
+  PageTypeSuffix:
+    type: PageType
+    default: '/'
+    index: ''
+    map:
+      '/': 0
+      site.webmanifest: 3478304621
