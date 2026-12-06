@@ -68,7 +68,7 @@ Activate the **Cozy Backend** site set in your site first.
 
 **Page properties in the Layout module**
 - *See it:* *Content > Layout*: cards with title, SEO data and images above the content; the buttons open only the matching fields in the contextual editor.
-- *Built with:* PSR-14 `ModifyPageLayoutContentEvent` (`Classes/EventListener/PageModulePreviewEventListener.php`), `Classes/Renderer/PagePropertiesRenderer.php` and the ViewHelper `link.contextualEditRecord`.
+- *Built with:* PSR-14 `ModifyPageLayoutContentEvent` (`Classes/EventListener/PageModulePreviewEventListener.php`), `Classes/Renderer/PagePropertiesRenderer.php` and the core ViewHelper `<be:link.editRecord contextual="true">` (TYPO3 14.3.6+).
 
 **Own preview for text elements**
 - *See it:* a *Text* element in *Content > Layout* shows a custom preview with a debug dump of all available variables (intended, to show what a preview can use).

@@ -1,5 +1,4 @@
 <html xmlns:be="http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers"
-      xmlns:cozybackend="http://typo3.org/ns/Mblunck/CozyBackend/ViewHelper"
       xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
       xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
 
@@ -16,7 +15,8 @@
                         <strong>Subtitle:</strong> {page.subtitle}
                     </p>
                     <div class="mt-auto">
-                        <cozybackend:link.contextualEditRecord
+                        <be:link.editRecord
+                            contextual="true"
                             class="btn btn-outline-secondary btn-sm"
                             fields="title,nav_title,subtitle"
                             returnUrl="{returnUrl}"
@@ -24,16 +24,17 @@
                             uid="{page.uid}"
                         >
                             <core:icon alternativeMarkupIdentifier="inline" identifier="actions-open"/>
-                        </cozybackend:link.contextualEditRecord>
+                        </be:link.editRecord>
 
-                        <cozybackend:link.contextualEditRecord
+                        <be:link.editRecord
+                            contextual="true"
                             class="btn btn-default btn-sm"
                             table="pages"
                             uid="{page.uid}"
                         >
                             <core:icon identifier="actions-open" />
                             Seiteneigenschaften
-                        </cozybackend:link.contextualEditRecord>
+                        </be:link.editRecord>
                     </div>
                 </div>
             </div>
@@ -50,7 +51,8 @@
                         {page.og_description}
                     </p>
                     <div class="mt-auto">
-                        <cozybackend:link.contextualEditRecord
+                        <be:link.editRecord
+                            contextual="true"
                             class="btn btn-outline-secondary btn-sm"
                             fields="seo_title,description,og_title,og_description"
                             returnUrl="{returnUrl}"
@@ -58,7 +60,7 @@
                             uid="{page.uid}"
                         >
                             <core:icon alternativeMarkupIdentifier="inline" identifier="actions-open"/>
-                        </cozybackend:link.contextualEditRecord>
+                        </be:link.editRecord>
                     </div>
                 </div>
             </div>
@@ -80,7 +82,8 @@
                         </f:if>
                     </div>
                     <div class="mt-auto">
-                        <cozybackend:link.contextualEditRecord
+                        <be:link.editRecord
+                            contextual="true"
                             class="btn btn-outline-info btn-sm"
                             fields="og_image,twitter_image,media"
                             returnUrl="{returnUrl}"
@@ -88,7 +91,7 @@
                             uid="{page.uid}"
                         >
                             <core:icon alternativeMarkupIdentifier="inline" identifier="actions-open"/>
-                        </cozybackend:link.contextualEditRecord>
+                        </be:link.editRecord>
                     </div>
                 </div>
             </div>
@@ -104,7 +107,8 @@
                         {page.author}
                     </p>
                     <div class="mt-auto">
-                        <cozybackend:link.contextualEditRecord
+                        <be:link.editRecord
+                            contextual="true"
                             class="btn btn-outline-info btn-sm"
                             fields="abstract,keywords,author"
                             returnUrl="{returnUrl}"
@@ -112,7 +116,7 @@
                             uid="{page.uid}"
                         >
                             <core:icon alternativeMarkupIdentifier="inline" identifier="actions-open"/>
-                        </cozybackend:link.contextualEditRecord>
+                        </be:link.editRecord>
                     </div>
                 </div>
             </div>
