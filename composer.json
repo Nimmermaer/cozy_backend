@@ -15,22 +15,13 @@
 		"typo3/cms-frontend": "^14.3",
 		"typo3/cms-seo": "^14.3"
 	},
-	"suggest": {
-		"stefanfroemken/changelog-mcp": "Lets the AI skill verify the version notes of the recipes against the TYPO3 core changelogs"
-	},
 	"require-dev": {
 		"helmich/typo3-typoscript-lint": "^3.3",
-		"symfony/translation": "^7.0",
-		"phpunit/phpunit": "^11.5"
+		"symfony/translation": "^7.0"
 	},
 	"autoload": {
 		"psr-4": {
 			"Mblunck\\CozyBackend\\": "Classes/"
-		}
-	},
-	"autoload-dev": {
-		"psr-4": {
-			"Mblunck\\CozyBackend\\Tests\\": "Tests/"
 		}
 	},
 	"extra": {
