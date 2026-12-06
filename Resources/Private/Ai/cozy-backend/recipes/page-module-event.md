@@ -8,7 +8,7 @@ version_notes: "ModifyPageLayoutContentEvent exists since v12. Since v13 listene
 examples:
   - Classes/EventListener/PageModulePreviewEventListener.php
   - Classes/Renderer/PagePropertiesRenderer.php
-  - Resources/Private/Templates/Backend/PageProperties.html
+  - Resources/Private/Backend/Templates/PageProperties.fluid.html
 anti_pattern: "XCLASS of PageLayoutController or hooks."
 ---
 ## Solution

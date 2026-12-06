@@ -6,8 +6,8 @@ mechanism: page-tsconfig
 typo3: [13, 14]
 version_notes: "Per-CType preview template via mod.web_layout.tt_content.preview.<CType> works in v13. Overriding backend templates via the 'templates' page TSconfig exists since v12; exact partial paths for previews are not verified for v14."
 examples:
-  - Configuration/Sets/CozyBackend/page.tsconfig
-  - Resources/Private/TemplateOverrides/Partials/PageLayout/Record/text/Preview.html
+  - Configuration/TsConfig/Page/templates.tsconfig
+  - Resources/Private/Backend/Partials/PageLayout/Record/text/Preview.fluid.html
 anti_pattern: "Custom PreviewRenderer class when a Fluid template is enough."
 ---
 ## Solution
@@ -21,7 +21,7 @@ templates.typo3/cms-backend.100 = my-vendor/my-site:Resources/Private/TemplateOv
 ```
 
 ## Pitfalls
-- Never ship `<f:debug>` in previews.
+- The `<f:debug>` in this extension's text preview is a deliberate teaching aid (shows which properties are available) – remove it in real projects.
 - Template overrides of core files break silently on updates – prefer the per-CType preview.
 
 ## References

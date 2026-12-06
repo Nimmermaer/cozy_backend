@@ -4,11 +4,12 @@ title: Lean content element without Extbase (TCA + TypoScript + Fluid)
 editor_need: "Editors need an element with its own fields that no existing element covers."
 mechanism: tca-override
 typo3: [13, 14]
-version_notes: "v13: register with ExtensionManagementUtility::addTcaSelectItem (group, icon, description → wizard). Plugins as CType via addPlugin(..., 'CType'). v14: addPiFlexFormValue() is deprecated (#107047) – assign the FlexForm via the plugin registration or columnsOverrides; FlexFormService was merged into FlexFormTools (Breaking #107945)."
+version_notes: "v13: register with ExtensionManagementUtility::addTcaSelectItem (group, icon, description → wizard). Plugins as CType via addPlugin(..., 'CType'). v14 (used in this extension): ExtensionManagementUtility::addRecordType(new SelectItem(...), showitem, ...) registers CType and showitem in one call; ExtensionUtility::registerPlugin() takes the FlexForm as last argument – addPiFlexFormValue() is deprecated (#107047); FlexFormService was merged into FlexFormTools (Breaking #107945)."
 examples:
-  - Configuration/TCA/Overrides/tt_content.php
+  - Configuration/TCA/Overrides/220-tt_content-content-type-doubletext.php
+  - Configuration/TCA/Overrides/230-tt_content-plugin-type-element-list.php
   - Configuration/TypoScript/Setup/Contentelements.typoscript
-  - Resources/Private/Templates/DoubleText.html
+  - Resources/Private/Templates/DoubleText.fluid.html
   - Classes/UserFunc/ElementListUserFunc.php
 anti_pattern: "Extbase plugin with controller, repository and domain model just to output a few fields."
 ---

@@ -20,12 +20,12 @@ mod {
               }
             }
 
-            cozy_backend_list {
+            cozybackend_list {
               iconIdentifier = cozy-puzzle
               title = LLL:EXT:cozy_backend/Resources/Private/Language/locallang.xlf:tt_content.cozy_backend_list
               description = LLL:EXT:cozy_backend/Resources/Private/Language/locallang.xlf:tt_content.cozy_backend_list.description
               tt_content_defValues {
-                CType = cozy_backend_list
+                CType = cozybackend_list
                 # No XML declaration: it would have to start at column 0,
                 # which the indented multiline value does not guarantee.
                 pi_flexform (

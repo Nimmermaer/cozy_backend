@@ -7,7 +7,7 @@ typo3: [13, 14]
 version_notes: "Unchanged in v13/v14. Site set settings can be referenced as {$setting.name} in page TSconfig of a site set (v13+)."
 examples:
   - Configuration/TsConfig/Page/TCAdefaults.tsconfig
-  - Configuration/Sets/CozyBackend/settings.definitions.yaml
+  - Configuration/Sets/Default/settings.definitions.yaml
 anti_pattern: "DataHandler hooks or PHP code that writes default values; editing TCA 'default' globally for one project need."
 ---
 ## When

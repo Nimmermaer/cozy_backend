@@ -6,10 +6,10 @@ mechanism: site-set
 typo3: [13, 14]
 version_notes: "Site sets and settings.definitions.yaml exist since v13.1; settings can be used in TypoScript and page TSconfig of the set as {$name}. A site uses a set via 'dependencies' in its config.yaml. v14 adds further settings editor improvements (not verified in detail)."
 examples:
-  - Configuration/Sets/CozyBackend/config.yaml
-  - Configuration/Sets/CozyBackend/settings.definitions.yaml
-  - Configuration/Sets/CozyBackend/settings.yaml
-  - Initialisation/Site/cozybackend/config.yaml
+  - Configuration/Sets/Default/config.yaml
+  - Configuration/Sets/Default/settings.definitions.yaml
+  - Configuration/Sets/Default/settings.yaml
+  - Configuration/Yaml/Site/config.yaml
 anti_pattern: "TypoScript constants in sys_template records; values duplicated across many TSconfig files."
 ---
 ## Solution

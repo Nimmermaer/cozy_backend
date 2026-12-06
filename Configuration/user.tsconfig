@@ -1,1 +1,2 @@
 @import 'EXT:cozy_backend/Configuration/TsConfig/User/options.tsconfig'
+@import 'EXT:cozy_backend/Configuration/TsConfig/User/Mod/Recycler/Configuration.tsconfig'

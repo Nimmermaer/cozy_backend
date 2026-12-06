@@ -1,0 +1,22 @@
+<f:argument name="tag" type="string" optional="{true}" default="2" />
+
+<f:comment>
+    Slots: "heading" (required) and "badge" (optional).
+    Usage:
+    <cozybackend:atoms.heading tag="3">
+        <f:fragment name="heading">Title</f:fragment>
+        <f:fragment name="badge">New</f:fragment>
+    </cozybackend:atoms.heading>
+</f:comment>
+<div class="heading-wrapper mb-4">
+    <f:variable name="badge" value="{f:slot(name: 'badge')}" />
+    <f:if condition="{badge}">
+        <span class="badge bg-secondary mb-2">{badge}</span>
+    </f:if>
+
+    <f:switch expression="{tag}">
+        <f:case value="3"><h3><f:slot name="heading" /></h3></f:case>
+        <f:case value="5"><h5><f:slot name="heading" /></h5></f:case>
+        <f:defaultCase><h2><f:slot name="heading" /></h2></f:defaultCase>
+    </f:switch>
+</div>

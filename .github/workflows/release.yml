@@ -1,0 +1,180 @@
+# Release workflow of this extension.
+#
+# Two ways to release:
+# 1. Actions > Release > Run workflow, choose "patch" or "minor" (or "current"
+#    for a first release of a new TYPO3 major). The workflow raises the version
+#    in composer.json (and ext_emconf.php, where it still exists), commits it,
+#    tags it and creates the GitHub release.
+# 2. Push a version tag by hand (e.g. 14.0.1). Only the release is created.
+#
+# Versioning rule: the major version equals the supported TYPO3 major version.
+# A new major (e.g. 15.0.0) is therefore never created automatically. The
+# release is refused if the tag and the version in composer.json (or
+# ext_emconf.php) disagree.
+name: Release
+
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: 'Version to release'
+        type: choice
+        options:
+          - patch
+          - minor
+          - current
+        default: patch
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.bump.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Raise version, commit and tag
+        id: bump
+        env:
+          BUMP: ${{ inputs.bump }}
+        run: |
+          set -euo pipefail
+          CURRENT=$(jq -r '.version // empty' composer.json)
+          if [ -z "$CURRENT" ] && [ -f ext_emconf.php ]; then
+            CURRENT=$(php -r '$_EXTKEY = "cozy_backend"; include "ext_emconf.php"; echo $EM_CONF[$_EXTKEY]["version"] ?? "";')
+          fi
+          if ! [[ "$CURRENT" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
+            echo "::error::No version x.y.z found in composer.json or ext_emconf.php (found '$CURRENT')."
+            exit 1
+          fi
+          MAJOR=${BASH_REMATCH[1]}; MINOR=${BASH_REMATCH[2]}; PATCH=${BASH_REMATCH[3]}
+          case "$BUMP" in
+            patch)   NEXT="$MAJOR.$MINOR.$((PATCH + 1))" ;;
+            minor)   NEXT="$MAJOR.$((MINOR + 1)).0" ;;
+            current) NEXT="$CURRENT" ;;
+          esac
+          if git rev-parse -q --verify "refs/tags/$NEXT" > /dev/null; then
+            echo "::error::Tag $NEXT already exists."
+            exit 1
+          fi
+
+          if jq -e 'has("version")' composer.json > /dev/null; then
+            perl -pi -e '$done ||= s/^(\s*"version":\s*")[^"]+/${1}'"$NEXT"'/' composer.json
+          fi
+          if [ -f ext_emconf.php ]; then
+            perl -pi -e "s/('version'\s*=>\s*')[^']+/\${1}$NEXT/" ext_emconf.php
+          fi
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if ! git diff --quiet; then
+            git commit -am "[RELEASE] Release of version $NEXT"
+          fi
+          git tag -a "$NEXT" -m "$NEXT"
+          git push origin "HEAD:${GITHUB_REF_NAME}" "refs/tags/$NEXT"
+          echo "tag=$NEXT" >> "$GITHUB_OUTPUT"
+
+  release:
+    needs: prepare
+    # Runs for a pushed tag (prepare skipped) or after a successful prepare.
+    # A tag pushed by "prepare" does not start this workflow a second time,
+    # because pushes made with GITHUB_TOKEN never trigger workflows.
+    if: always() && (github.event_name == 'push' || needs.prepare.result == 'success')
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event_name == 'push' && github.ref_name || needs.prepare.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          fetch-depth: 0
+
+      - name: Check version consistency
+        run: |
+          set -euo pipefail
+          MAJOR="${TAG%%.*}"
+
+          # TYPO3 >= 14.2 reads the version from composer.json (Deprecation #108345),
+          # older lines keep it in ext_emconf.php. Either way it must match the tag.
+          if jq -e 'has("version")' composer.json > /dev/null; then
+            SOURCE=composer.json
+            VERSION=$(jq -r '.version' composer.json)
+          else
+            SOURCE=ext_emconf.php
+            VERSION=$(php -r '$_EXTKEY = "cozy_backend"; include "ext_emconf.php"; echo $EM_CONF[$_EXTKEY]["version"] ?? "";')
+          fi
+          if [ "$VERSION" != "$TAG" ]; then
+            echo "::error file=$SOURCE::version is '$VERSION', tag is '$TAG'."
+            exit 1
+          fi
+
+          CORE_CONSTRAINT=$(jq -r '.require["typo3/cms-core"] // ""' composer.json)
+          CORE_MAJOR=$(echo "$CORE_CONSTRAINT" | grep -oE '[0-9]+' | head -n1 || true)
+          if [ "$CORE_MAJOR" != "$MAJOR" ]; then
+            echo "::error file=composer.json::typo3/cms-core is '$CORE_CONSTRAINT', but tag major is $MAJOR."
+            exit 1
+          fi
+
+      - name: Build release notes
+        run: |
+          set -euo pipefail
+          MAJOR="${TAG%%.*}"
+
+          # Previous release of the same TYPO3 major, e.g. 13.0.0 for 13.1.0.
+          PREVIOUS=$(git tag -l "${MAJOR}.*" --sort=-v:refname | grep -vx "$TAG" \
+            | while read -r t; do [ "$(printf '%s\n%s\n' "$t" "$TAG" | sort -V | tail -n1)" = "$TAG" ] && echo "$t" && break; done || true)
+          RANGE="$TAG"
+          [ -n "$PREVIOUS" ] && RANGE="${PREVIOUS}..${TAG}"
+
+          section() {
+            local title="$1" pattern="$2" lines
+            lines=$(git log --no-merges --format='- %s (%h)' "$RANGE" | grep -E "$pattern" || true)
+            [ -n "$lines" ] && printf '### %s\n\n%s\n\n' "$title" "$lines" >> notes.md
+            return 0
+          }
+
+          {
+            echo "TYPO3 ${MAJOR} LTS"
+            echo
+            echo '```'
+            echo "composer req mblunck/cozy-backend:^${TAG} --dev"
+            echo '```'
+            echo
+          } > notes.md
+          section 'Breaking'  '^- \[!!!\]'
+          section 'Features'  '^- \[FEATURE\]'
+          section 'Bugfixes'  '^- \[(BUGFIX|SECURITY)\]'
+          section 'Tasks'     '^- \[(TASK|DOCS)\]'
+          section 'Other'     '^- [^[]'
+          if [ -n "$PREVIOUS" ]; then
+            echo "**Full changelog:** https://github.com/${GITHUB_REPOSITORY}/compare/${PREVIOUS}...${TAG}" >> notes.md
+          fi
+          cat notes.md
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          HIGHEST=$(git tag -l '[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n1)
+          # A patch for an older TYPO3 line must not become "Latest".
+          LATEST=false
+          [ "$HIGHEST" = "$TAG" ] && LATEST=true
+          gh release create "$TAG" \
+            --verify-tag \
+            --title "$TAG" \
+            --notes-file notes.md \
+            --latest="$LATEST"

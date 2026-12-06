@@ -1,0 +1,33 @@
+styles:
+  content:
+    image:
+      imageDecoding: 'async'
+  templates:
+    layoutRootPath: 'EXT:cozy_backend/Resources/Private/Layouts/'
+    partialRootPath: 'EXT:cozy_backend/Resources/Private/Partials/'
+    templateRootPath: 'EXT:cozy_backend/Resources/Private/Templates/'
+
+page:
+  pageview:
+    paths: 'EXT:cozy_backend/Resources/Private/PageView/'
+
+  meta:
+    viewport: 'width=device-width, initial-scale=1'
+    robots: 'index,follow'
+
+config:
+  no_cache: '0'
+  removeDefaultJS: '0'
+  admPanel: '1'
+  prefixLocalAnchors: 'all'
+  headerComment: 'build by Nimmermaer'
+  sendCacheHeaders: '1'
+
+email:
+  format: both
+  templateRootPaths:
+    - 'EXT:cozy_backend/Resources/Private/Email/Templates/'
+  layoutRootPaths:
+    - 'EXT:cozy_backend/Resources/Private/Email/Layouts/'
+  partialRootPaths:
+    - 'EXT:cozy_backend/Resources/Private/Email/Partials/'

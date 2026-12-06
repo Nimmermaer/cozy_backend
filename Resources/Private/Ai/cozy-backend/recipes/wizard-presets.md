@@ -7,7 +7,7 @@ typo3: [13, 14]
 version_notes: "v13.0: CTypes are registered in the wizard automatically from TCA (group, icon, description of the CType item). The TSconfig option 'wizardItems.<group>.show' is no longer evaluated (Breaking #102834) – use 'removeItems' to hide entries. v14: not verified for further changes."
 examples:
   - Configuration/TsConfig/Page/Mod/Wizard/NewContentElementWizard/CozyBackend.tsconfig
-  - Configuration/TCA/Overrides/tt_content.php
+  - Configuration/TCA/Overrides/210-tt_content-content-type-slider.php
 anti_pattern: "A new CType that only differs by default values."
 ---
 ## When

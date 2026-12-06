@@ -6,7 +6,7 @@ mechanism: tca-override
 typo3: [13, 14]
 version_notes: "Unchanged. In v13+ columns defined in TCA get database columns automatically; ext_tables.sql entries for them are optional."
 examples:
-  - Configuration/TCA/Overrides/tt_content.php
+  - Configuration/TCA/Overrides/220-tt_content-content-type-doubletext.php
 anti_pattern: "Adding a second, almost identical field instead of reusing bodytext with columnsOverrides."
 ---
 ## When

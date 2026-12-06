@@ -8,7 +8,7 @@ version_notes: "Unchanged. Column 'identifier' is used by the page-content data 
 examples:
   - Configuration/TsConfig/Page/Mod/WebLayout/BackendLayouts.tsconfig
   - Configuration/TsConfig/Page/Mod/WebLayout/BackendLayouts/Sidebar.tsconfig
-  - Resources/Private/PageView/Pages/Default.html
+  - Resources/Private/PageView/Pages/Sidebar.fluid.html
 anti_pattern: "Backend layout records in the database (not versionable); one layout with every column for everybody."
 ---
 ## Solution

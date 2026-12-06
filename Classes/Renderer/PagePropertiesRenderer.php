@@ -33,7 +33,12 @@ class PagePropertiesRenderer
 
         // No page selected (e.g. the page tree root) or no access: render nothing
         $page = $pageId > 0 ? $this->pageRepository->getPage($pageId) : [];
-        if ($page === []) {
+        if ($page === [] || in_array((int)($page['doktype'] ?? 0), [
+            $this->pageRepository::DOKTYPE_SYSFOLDER,
+            $this->pageRepository::DOKTYPE_SPACER,
+            $this->pageRepository::DOKTYPE_MOUNTPOINT,
+            $this->pageRepository::DOKTYPE_SHORTCUT,
+        ], true)) {
             return '';
         }
 
@@ -53,9 +58,9 @@ class PagePropertiesRenderer
         }
         $view->assignMultiple([
             'page' => $page,
-            'returnUrl' => $request->getAttribute('normalizedParams')->getRequestUri(),
+            'returnUrl' => $request->getAttribute('normalizedParams')->getRequestUrl(),
         ]);
-        return $view->render('Backend/PageProperties');
+        return $view->render('PageProperties');
     }
 
     protected function getBackendUser(): BackendUserAuthentication

@@ -1,6 +1,0 @@
-mod {
-    recycler {
-        recordsPageLimit = 2
-        allowDelete = 1
-    }
-}

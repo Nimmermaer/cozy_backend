@@ -8,7 +8,7 @@ version_notes: "Unchanged. In v13+ prefer a 'layout' condition in the Fluid temp
 examples:
   - Configuration/TsConfig/Page/TCEFORM.tsconfig
   - Configuration/TypoScript/Setup/CaseElement.typoscript
-  - Resources/Private/Templates/Shorthand/Layout1.html
+  - Resources/Private/Templates/Shorthand/Layout1.fluid.html
 anti_pattern: "Copying an existing CType into a new one only to get another template."
 ---
 ## When

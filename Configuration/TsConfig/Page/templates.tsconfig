@@ -1,0 +1,8 @@
+templates {
+  typo3/cms-backend {
+    100 = {$backendPath}
+  }
+  mblunck/cozy-backend {
+    100 = {$backendPath}
+  }
+}

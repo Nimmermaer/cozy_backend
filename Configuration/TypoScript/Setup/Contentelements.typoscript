@@ -1,11 +1,11 @@
 tt_content {
-  tx_cozybackend_doubletext < .text
-  tx_cozybackend_doubletext {
+  cozybackend_doubletext < .text
+  cozybackend_doubletext {
     templateName = DoubleText
   }
 
-  tx_cozybackend_slider < .image
-  tx_cozybackend_slider {
+  cozybackend_slider < .image
+  cozybackend_slider {
     templateName = Slider
   }
 
@@ -13,8 +13,8 @@ tt_content {
   // lib.contentElement is a FLUIDTEMPLATE, which ignores numeric sub-objects
   // like "20 = USER". The USER object is therefore passed in as a variable
   // and rendered inside the CozyBackendList template.
-  cozy_backend_list =< lib.contentElement
-  cozy_backend_list {
+  cozybackend_list =< lib.contentElement
+  cozybackend_list {
     templateName = CozyBackendList
     variables {
       elementList = USER

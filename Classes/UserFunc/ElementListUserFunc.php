@@ -6,26 +6,39 @@ namespace Mblunck\CozyBackend\UserFunc;
 
 use Doctrine\DBAL\Exception;
 use Psr\Http\Message\ServerRequestInterface;
+use TYPO3\CMS\Core\Attribute\AsAllowedCallable;
 use TYPO3\CMS\Core\Context\Context;
 use TYPO3\CMS\Core\Context\Exception\AspectNotFoundException;
 use TYPO3\CMS\Core\Context\LanguageAspect;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Database\Query\Restriction\FrontendRestrictionContainer;
+use TYPO3\CMS\Core\Domain\RecordFactory;
+use TYPO3\CMS\Core\Domain\RecordInterface;
+use TYPO3\CMS\Core\Pagination\ArrayPaginator;
+use TYPO3\CMS\Core\Pagination\SimplePagination;
 use TYPO3\CMS\Core\View\ViewFactoryInterface;
-use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
 
 final class ElementListUserFunc extends UserFuncHelper
 {
     /**
-     * Columns an editor may choose for sorting in the FlexForm.
+     * Query parameter of the pagination links (Molecules/Pagination component):
+     * tx_cozybackend_list[element]=<content uid>&tx_cozybackend_list[page]=<n>
+     */
+    public const PARAMETER_NAMESPACE = 'tx_cozybackend_list';
+
+    /**
+     * Columns an editor may choose for sorting in the FlexForm (see SortingItemsProcessor).
      */
     private const ALLOWED_SORTINGS = ['crdate', 'header'];
+
+    private const ITEMS_PER_PAGE = 3;
 
     public function __construct(
         ViewFactoryInterface $viewFactory,
         private readonly ConnectionPool $connectionPool,
-        private readonly Context $context
+        private readonly Context $context,
+        private readonly RecordFactory $recordFactory,
     ) {
         parent::__construct($viewFactory);
     }
@@ -34,29 +47,53 @@ final class ElementListUserFunc extends UserFuncHelper
      * @throws AspectNotFoundException
      * @throws Exception
      */
+    #[AsAllowedCallable]
     public function listElements(string $content, array $conf, ServerRequestInterface $request): string
     {
-        /** @var ContentObjectRenderer $currentContentObject */
-        $currentContentObject = $request->getAttribute('currentContentObject');
-        $data = $currentContentObject->data;
+        $cObj = $request->getAttribute('currentContentObject');
+        // @extensionScannerIgnoreLine
+        $record = $this->recordFactory->createResolvedRecordFromDatabaseRow('tt_content', $cObj->data);
 
+        $flexForm = $record->has('pi_flexform') ? $record->get('pi_flexform') : null;
+        $settings = $flexForm?->has('settings') ? (array)$flexForm->get('settings') : [];
+
+        $paginator = new ArrayPaginator(
+            $this->getElements($settings),
+            $this->getCurrentPageNumber($request, $record->getUid()),
+            self::ITEMS_PER_PAGE
+        );
         $view = $this->getView($request);
-        $settings = $this->getSettings($data['pi_flexform'] ?? null);
-        $view->assign('data', $data);
-        $view->assign('elements', $this->getElements($settings));
+        $view->assignMultiple([
+            'data' => $record,
+            'paginator' => $paginator,
+            'pagination' => new SimplePagination($paginator),
+        ]);
+
         return $view->render($conf['templateName']);
+    }
+
+    /**
+     * The page number only applies to the element whose uid is in the link,
+     * so several lists on one page paginate independently.
+     */
+    private function getCurrentPageNumber(ServerRequestInterface $request, int $contentUid): int
+    {
+        $arguments = $request->getQueryParams()[self::PARAMETER_NAMESPACE] ?? [];
+        if (!is_array($arguments) || (int)($arguments['element'] ?? 0) !== $contentUid) {
+            return 1;
+        }
+        return max(1, (int)($arguments['page'] ?? 1));
     }
 
     /**
      * @throws AspectNotFoundException
      * @throws Exception
      */
-    private function getElements(array $settings = []): array
+    private function getElements(array $settings): array
     {
         $queryBuilder = $this->connectionPool->getQueryBuilderForTable('tt_content');
         // deleted, hidden, starttime, endtime, fe_group and workspaces
         $queryBuilder->setRestrictions(new FrontendRestrictionContainer($this->context));
-
         $queryBuilder->select('*')->from('tt_content');
 
         /** @var LanguageAspect $languageAspect */
@@ -68,13 +105,10 @@ final class ElementListUserFunc extends UserFuncHelper
             )
         );
 
-        $singlePid = $this->normalizePageUid($settings['singlePid'] ?? 0);
+        $singlePid = $this->getPageUid($settings['singlePid'] ?? null);
         if ($singlePid > 0) {
             $queryBuilder->andWhere(
-                $queryBuilder->expr()->eq(
-                    'pid',
-                    $queryBuilder->createNamedParameter($singlePid, Connection::PARAM_INT)
-                )
+                $queryBuilder->expr()->eq('pid', $queryBuilder->createNamedParameter($singlePid, Connection::PARAM_INT))
             );
         }
 
@@ -89,13 +123,22 @@ final class ElementListUserFunc extends UserFuncHelper
     }
 
     /**
-     * A group field may store "12" or "pages_12" depending on its configuration.
+     * The group field arrives resolved (a collection of page records) or raw ("12" / "pages_12").
      */
-    private function normalizePageUid(mixed $value): int
+    private function getPageUid(mixed $value): int
     {
+        if (is_iterable($value)) {
+            foreach ($value as $page) {
+                return $page instanceof RecordInterface ? $page->getUid() : $this->getPageUid($page);
+            }
+            return 0;
+        }
+        if ($value instanceof RecordInterface) {
+            return $value->getUid();
+        }
         if (is_string($value)) {
             $value = preg_replace('/^pages_/', '', explode(',', $value)[0]);
         }
-        return (int)$value;
+        return is_numeric($value) ? (int)$value : 0;
     }
 }

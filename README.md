@@ -1,121 +1,60 @@
 # Cozy Backend (EXT:cozy_backend)
 
-[![TYPO3 13](https://img.shields.io/badge/TYPO3-13-orange.svg)](https://get.typo3.org/version/13)
-[![PHP 8.3](https://img.shields.io/badge/PHP-8.3-blue.svg)](https://www.php.net/releases/8.3/en.php)
+[![TYPO3 14](https://img.shields.io/badge/TYPO3-14-orange.svg)](https://get.typo3.org/version/14)
+[![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-blue.svg)](https://www.php.net/supported-versions.php)
 
 ## Overview
 
-**Cozy Backend** is a development-focused TYPO3 extension designed to demonstrate modern configuration techniques in TYPO3 v13.  
-It is not meant for production use. Instead, it provides a clean, isolated playground for developers to learn and understand new TYPO3 backend customization options.
+**Cozy Backend** is a development-focused TYPO3 extension designed to demonstrate modern configuration techniques and advanced features in **TYPO3 v14**. It serves as a comprehensive playground for developers to explore the latest TYPO3 backend customization options, PHP 8 attributes, and modern architectural patterns.
+
+> [!IMPORTANT]
+> This extension is intended for educational and development purposes. It is not meant for production use.
 
 Install it only as a development dependency:
 
-```
+```bash
 composer req mblunck/cozy-backend --dev
 ```
 
 ---
 
-## Features
+## Key Features
 
-### 1. Backend Configuration using PageTS & UserTS
+### 1. Modern Configuration via SiteSets
+Introduced in TYPO3 v13.1, **SiteSets** allow for a cleaner, more modular configuration:
+- Centralized setup and reusable configuration.
+- Simplified management of PageTS, UserTS, and TypoScript.
+- Better separation of concerns in global project architecture.
 
-This extension includes examples showing how to use:
+### 2. TypoScript `PAGEVIEW` Syntax
+Demonstrates the modern way of page rendering:
+- Usage of the new `PAGEVIEW` content object.
+- Clean and readable TypoScript configuration.
+- Modular setup ready for modern TYPO3 projects.
 
-- **PageTS** to pre-fill content elements  
-- **UserTS** to simplify backend usage for editors  
-- Improving editor workflows with small but effective configuration tweaks
+### 3. Advanced Backend Customization
+Shows how to tailor the TYPO3 Backend without relying on outdated patterns:
+- **Backend UI:** Custom color schemes, logos, and login screen adjustments.
+- **EventListeners:** Extending the PageLayout and other core components using the PSR-14 Event API (no XCLASS required).
+- **PageTS/UserTS:** Pre-filling content elements and streamlining editor workflows.
 
----
-
-### 2. Backend Appearance Customization via PHP
-
-Demonstrates backend customization without Extbase, including:
-
-- Custom backend color schemes  
-- Adding a project logo  
-- Custom login screen adjustments  
-- Small UX improvements for clients
-
-Implemented using the **TYPO3 Backend API** directly in PHP.
-
----
-
-### 3. New Site Configuration via SiteSets
-
-Shows how to structure global configuration using TYPO3 **SiteSets**, introduced in v13:
-
-- Centralized setup  
-- Reusable configuration  
-- Cleaner project architecture  
-
-Perfect for large TYPO3 installations or when working with multiple sites.
-
----
-
-### 4. Extending PageLayout via EventListener
-
-Demonstrates how to use TYPO3 Core **EventListeners** to:
-
-- Add new markers to the PageLayout  
-- Adjust how elements are displayed  
-- Enhance the visual structure using TYPO3-native mechanisms
-
-No XCLASS, no Extbase — pure Event API.
-
----
-
-### 5. Content Elements without Extbase
-
-Provides simple examples of **non-Extbase content elements**, including:
-
-- TCA-only content elements  
-- Pure Fluid-based rendering  
-- Examples for lightweight CE development
-
-Ideal for performance-focused or small-scale features.
-
----
-
-### 6. TypoScript using the New `PAGEVIEW` Syntax
-
-Modern TYPO3 v13 TypoScript examples showing:
-
-- How to use the new `PAGEVIEW`  
-- Clean, readable page rendering configs  
-- Full examples ready to copy/paste
-
----
-
-### 7. Backend UI Enhancements Using Core Features Only
-
-Demonstrates small backend UI enhancements using TYPO3’s own tools:
-
-- Column overrides  
-- Enhanced element previews  
-- Editor-friendly adjustments  
-- No third-party libraries
-
----
+### 4. Lightweight Content Elements
+Modern content element development without Extbase:
+- TCA-only content elements.
+- Pure Fluid-based rendering for maximum performance.
+- Use of DataProcessors for flexible data preparation.
 
 
-### 8. Fluid Components
-
-- Component examples with design tokens (`Resources/Private/Components/`)
-
----
-
-### 9. AI support: core-first recipes and a Claude skill
-
+### 5. AI support: core-first recipes and a Claude skill
 AI assistants tend to build new content elements, Extbase plugins or XCLASSes for editor wishes that
 TYPO3 already solves with configuration. This extension ships its examples as **machine-readable recipes**
 plus a **Claude skill** that makes the assistant check the core solution first.
 
 ```
 Resources/Private/Ai/cozy-backend/
-  SKILL.md                 # workflow, priorities, anti-patterns
+  SKILL.md                  # workflow, priorities, anti-patterns
   recipes/_decision-tree.md # editor need -> recipe
-  recipes/*.md             # one recipe per pattern, with frontmatter and example paths
+  recipes/*.md              # one recipe per pattern, with frontmatter and example paths
 ```
 
 Use the skill in a project (Claude Code):
@@ -125,21 +64,17 @@ mkdir -p .claude/skills
 ln -s ../../vendor/mblunck/cozy-backend/Resources/Private/Ai/cozy-backend .claude/skills/cozy-backend
 ```
 
-Validate the recipes (frontmatter, ids, example paths):
+Validate the recipes (frontmatter, ids, example paths; also runs in CI):
 
 ```
 php Build/Scripts/validate-recipes.php
 ```
 
-#### MCP: built on hn/typo3-mcp-server
-
-There is no own MCP server. [hn/typo3-mcp-server](https://github.com/hauptsacheNet/typo3-mcp-server)
-already lets an AI edit content in workspaces with the rights of a backend user – and it respects
-TCEFORM, item lists, TCAdefaults and permissions. A clean editor backend is therefore also a clean AI
-interface (recipe `ai-ready-backend`).
-
-If `hn/typo3-mcp-server` is installed and TYPO3 runs in **Development** context, cozy_backend adds two
-read-only developer tools (registered in `Configuration/Services.php`):
+**MCP:** there is no own MCP server. [hn/typo3-mcp-server](https://github.com/hauptsacheNet/typo3-mcp-server)
+lets an AI edit content in workspaces with the rights of a backend user and respects TCEFORM, item lists,
+TCAdefaults and permissions – a clean editor backend is also a clean AI interface (recipe `ai-ready-backend`).
+If it is installed and TYPO3 runs in **Development** context, cozy_backend adds two read-only developer
+tools (registered in `Configuration/Services.php`):
 
 | Tool | Purpose |
 |---|---|
@@ -151,33 +86,44 @@ vendor/bin/typo3 mcp:test GetBackendRecipe '{"id":"tceform-hide-rename"}'
 vendor/bin/typo3 mcp:test GetPageTsConfig '{"pageId":1,"path":"TCEFORM.tt_content"}'
 ```
 
-#### Related MCP servers
+[stefanfroemken/changelog-mcp](https://github.com/froemken/changelog-mcp) searches the TYPO3 core
+changelogs (`search_changelogs`); the skill uses it, if available, to verify the version notes of the recipes.
 
-- [hn/typo3-mcp-server](https://github.com/hauptsacheNet/typo3-mcp-server) – content layer: read and
-  change content of an instance in workspaces, with the rights of a backend user.
-- [stefanfroemken/changelog-mcp](https://github.com/froemken/changelog-mcp) – version knowledge:
-  searches the TYPO3 core changelogs (`search_changelogs`). The skill uses it, if available, to verify
-  the version notes of the recipes. Requires TYPO3 14.
+## Technical Highlights
+
+- **PHP 8.2+** features (Attributes, Arrow Functions, etc.).
+- **TYPO3 v14** Core APIs (SiteSets, Event API).
+- **Vite** integration for modern frontend asset handling.
 
 ---
 
+## Versioning
+
+Releases follow `MAJOR.MINOR.PATCH`, adapted to an educational extension:
+
+| Part  | Raised when | Example |
+|-------|-------------|---------|
+| MAJOR | a new TYPO3 LTS is supported. MAJOR always equals the TYPO3 major version. | `14.0.0` for TYPO3 14 |
+| MINOR | a new example is added, or an existing example gains a new function | a hook example is rewritten as a PSR-14 event listener |
+| PATCH | an example is fixed without changing what it shows; documentation and dependency constraints | a broken TypoScript path is corrected |
+
+Because MAJOR is bound to TYPO3, an example can change or be removed in a MINOR release.
+Pin the version you saw in a talk (`composer req mblunck/cozy-backend:~14.1.0 --dev`) if you want to follow along exactly.
+
+Releases are created with the GitHub workflow *Release* (`patch` or `minor`); it raises the version, tags it and publishes the release notes.
+
+---
 
 ## Installation
 
-```
+```bash
 composer req mblunck/cozy-backend --dev
 ```
 
-Once installed, TYPO3 automatically loads all configuration examples.
-
----
-
-## Purpose
-
-This extension is **educational** and intended for developers who want to explore TYPO3’s capabilities in v13 — from backend UI styling to new configuration paradigms and lightweight content elements.
+Once installed, include the **Cozy Backend** SiteSet in your site configuration to activate the examples.
 
 ---
 
 ## License
 
-MIT
+This project is licensed under the GPL-2.0-or-later (see `composer.json`).
