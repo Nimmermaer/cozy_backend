@@ -1,3 +1,7 @@
+# Teaching example: labels are given both as plain strings ("Tolles Layout")
+# and as LLL: references. This mix is intentional and shows that TSconfig
+# accepts both. Plain strings are not translated; use LLL: in real projects
+# with more than one backend language.
 TCEFORM {
   tt_content {
     bodytext {

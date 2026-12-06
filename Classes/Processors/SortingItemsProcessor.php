@@ -19,6 +19,8 @@ readonly class SortingItemsProcessor implements ItemsProcessorInterface
 
     public function processItems(SelectItemCollection $items, ItemsProcessorContext $context): SelectItemCollection
     {
+        // Teaching example: plain labels are intentional here. A SelectItem label
+        // accepts plain strings as well as LLL: references.
         $sorting = [
             'Erstellungsdatum' => 'crdate',
             'Titel' => 'header',
