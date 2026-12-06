@@ -1,17 +1,21 @@
-<f:argument name="image" type="string" optional="true" />
+<f:argument name="image" type="string" optional="{true}" />
+<f:argument name="link" type="string" optional="{true}" />
 
+<f:comment>
+    Slots: "title", "content" and "linktext" (shown when "link" is set).
+</f:comment>
 <div class="card shadow-sm h-100">
     <f:if condition="{image}">
-        <img src="{image}" class="card-img-top" alt="Card image">
+        <img src="{image}" class="card-img-top" alt="">
     </f:if>
     <div class="card-body">
-        <h5 class="card-title"><f:render section="title" /></h5>
+        <h5 class="card-title"><f:slot name="title" /></h5>
         <div class="card-text">
-            <f:render section="content" />
+            <f:slot name="content" />
         </div>
-        <f:if condition="{f:render(name: 'link')}">
-            <a href='<f:render name="link" />' class="btn btn-outline-primary mt-3">
-                <f:render section="linktext" />
+        <f:if condition="{link}">
+            <a href="{link}" class="btn btn-outline-primary mt-3">
+                <f:slot name="linktext" />
             </a>
         </f:if>
     </div>

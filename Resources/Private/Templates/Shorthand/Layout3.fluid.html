@@ -1,6 +1,5 @@
 <html
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
-    xmlns:my="http://typo3.org/ns/Cozy/Backend/Components/ComponentCollection"
     data-namespace-typo3-fluid="true"
 >
 <f:layout name="Default"/>
@@ -19,9 +18,9 @@
                                     Nutzung der Button-Komponente über den Slot.
                                     Inhalte zwischen den Tags landen im <f:slot /> der Komponente.
                                 </f:comment>
-                                <my:atoms.button variant="primary">
+                                <cozybackend:atoms.button variant="primary">
                                     {data.subheader}
-                                </my:atoms.button>
+                                </cozybackend:atoms.button>
                             </f:link.typolink>
                         </div>
                     </f:if>

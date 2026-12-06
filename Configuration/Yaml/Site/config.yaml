@@ -24,15 +24,12 @@ routes:
   - route: android-chrome-32x32.png
     type: asset
     asset: 'EXT:cozy_backend/Resources/Public/Icons/android-chrome-32x32.png'
-  - route: android-chrome-36x36.png
-    type: asset
-    asset: 'EXT:cozy_backend/Resources/Public/Icons/android-chrome-36x36.png'
   - route: android-chrome-48x48.png
     type: asset
     asset: 'EXT:cozy_backend/Resources/Public/Icons/android-chrome-48x48.png'
   - route: apple-touch-icon.png
     type: asset
-    asset: 'EXT:cozy_backend/Resources/Public/Icons/android-chrome-72x72.png'
+    asset: 'EXT:cozy_backend/Resources/Public/Icons/apple-touch-icon.png'
   - route: android-chrome-72x72.png
     type: asset
     asset: 'EXT:cozy_backend/Resources/Public/Icons/android-chrome-72x72.png'
@@ -42,9 +39,6 @@ routes:
   - route: android-chrome-192x192.png
     type: asset
     asset: 'EXT:cozy_backend/Resources/Public/Icons/android-chrome-192x192.png'
-  - route: android-chrome-256x256.png
-    type: asset
-    asset: 'EXT:cozy_backend/Resources/Public/Icons/android-chrome-256x256.png'
   - route: android-chrome-384x384.png
     type: asset
     asset: 'EXT:cozy_backend/Resources/Public/Icons/android-chrome-384x384.png'

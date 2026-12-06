@@ -1,11 +1,11 @@
 # Cozy Backend (EXT:cozy_backend)
 
 [![TYPO3 14](https://img.shields.io/badge/TYPO3-14-orange.svg)](https://get.typo3.org/version/14)
-[![PHP 8.5](https://img.shields.io/badge/PHP-8.5-blue.svg)](https://www.php.net/releases/8.5/en.php)
+[![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-blue.svg)](https://www.php.net/supported-versions.php)
 
 ## Overview
 
-**Cozy Backend** is a development-focused TYPO3 extension designed to demonstrate modern configuration techniques and advanced features in **TYPO3 v13**. It serves as a comprehensive playground for developers to explore the latest TYPO3 backend customization options, PHP 8 attributes, and modern architectural patterns.
+**Cozy Backend** is a development-focused TYPO3 extension designed to demonstrate modern configuration techniques and advanced features in **TYPO3 v14**. It serves as a comprehensive playground for developers to explore the latest TYPO3 backend customization options, PHP 8 attributes, and modern architectural patterns.
 
 > [!IMPORTANT]
 > This extension is intended for educational and development purposes. It is not meant for production use.
@@ -21,7 +21,7 @@ composer req mblunck/cozy-backend --dev
 ## Key Features
 
 ### 1. Modern Configuration via SiteSets
-Introduced in TYPO3 v14, **SiteSets** allow for a cleaner, more modular configuration:
+Introduced in TYPO3 v13.1, **SiteSets** allow for a cleaner, more modular configuration:
 - Centralized setup and reusable configuration.
 - Simplified management of PageTS, UserTS, and TypoScript.
 - Better separation of concerns in global project architecture.
@@ -82,4 +82,4 @@ Once installed, include the **Cozy Backend** SiteSet in your site configuration 
 
 ## License
 
-This project is licensed under the [GPL-2.0-or-later](LICENSE).
+This project is licensed under the GPL-2.0-or-later (see `composer.json`).

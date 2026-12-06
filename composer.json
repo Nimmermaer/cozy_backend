@@ -8,8 +8,12 @@
 	"version": "14.0.0",
 	"require": {
 		"php": "^8.2",
+		"typo3/cms-backend": "^14.3",
 		"typo3/cms-core": "^14.3",
-		"praetorius/vite-asset-collector": "^2.0"
+		"typo3/cms-extbase": "^14.3",
+		"typo3/cms-fluid-styled-content": "^14.3",
+		"typo3/cms-frontend": "^14.3",
+		"typo3/cms-seo": "^14.3"
 	},
 	"require-dev": {
 		"helmich/typo3-typoscript-lint": "^3.3",
