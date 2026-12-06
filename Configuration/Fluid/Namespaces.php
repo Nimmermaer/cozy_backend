@@ -6,6 +6,5 @@ return [
     'cozybackend' => [
         // Component collection, see Configuration/Fluid/ComponentCollections.php
         'Mblunck\\CozyBackend\\Components',
-        'Mblunck\\CozyBackend\\ViewHelper',
     ],
 ];

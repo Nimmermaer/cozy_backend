@@ -8,7 +8,7 @@
 	"version": "14.2.1",
 	"require": {
 		"php": "^8.2",
-		"typo3/cms-backend": "^14.3",
+		"typo3/cms-backend": "^14.3.6",
 		"typo3/cms-core": "^14.3",
 		"typo3/cms-extbase": "^14.3",
 		"typo3/cms-fluid-styled-content": "^14.3",

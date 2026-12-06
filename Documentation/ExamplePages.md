@@ -93,8 +93,8 @@ drafts for these elements.
 
 > **Was du siehst:** Im Layout-Modul stehen über den Inhalten Karten mit Titel, SEO-Daten und
 > Bildern. Die Stift-Buttons öffnen nur die passenden Felder im Kontext-Editor.
-> **So ist es gebaut:** PSR-14-Event `ModifyPageLayoutContentEvent` und ein eigener ViewHelper
-> für `typo3-backend-contextual-record-edit-trigger`.
+> **So ist es gebaut:** PSR-14-Event `ModifyPageLayoutContentEvent`; die Buttons nutzen den
+> Core-ViewHelper `<be:link.editRecord contextual="true">` (seit TYPO3 14.3.6).
 > **Dateien:** `Classes/EventListener/PageModulePreviewEventListener.php`, `Classes/Renderer/PagePropertiesRenderer.php`
 
 ## Vorschau
