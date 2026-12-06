@@ -15,7 +15,7 @@ jobs:
       matrix:
         php: ['8.2', '8.3', '8.4', '8.5']
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: shivammathur/setup-php@v2
         with:
@@ -32,7 +32,7 @@ jobs:
     name: composer.json
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: shivammathur/setup-php@v2
         with:
@@ -44,4 +44,4 @@ jobs:
         run: composer validate --no-check-publish --no-check-lock
 
       - name: Install on the lowest supported PHP version
-        run: composer update --no-interaction --no-progress --prefer-dist --no-scripts
+        run: composer update --no-interaction --no-progress --prefer-dist --no-scripts --no-plugins
