@@ -64,10 +64,6 @@
         <source>Webmanifest short name</source>
         <target>Webmanifest Kurzname</target>
       </trans-unit>
-      <trans-unit id="settings.page.webmanifest.icons.file.prefix">
-        <source>Webmanifest prefix</source>
-        <target>Webmanifest Präfix</target>
-      </trans-unit>
       <trans-unit id="settings.page.webmanifest.theme_color">
         <source>Webmanifest theme color</source>
         <target>Webmanifest Theme-Farbe</target>
@@ -83,10 +79,6 @@
       <trans-unit id="settings.page.webmanifest.scope">
         <source>Scope</source>
         <target>Scope</target>
-      </trans-unit>
-      <trans-unit id="settings.page.webmanifest.icons.file.type">
-        <source>File type</source>
-        <target>File type</target>
       </trans-unit>
       <trans-unit id="settings.webmanifest.display">
         <source>Display</source>

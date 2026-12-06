@@ -45,9 +45,6 @@
       <trans-unit id="settings.page.webmanifest.short_name">
         <source>Webmanifest short name</source>
       </trans-unit>
-      <trans-unit id="settings.page.webmanifest.icons.file.prefix">
-        <source>Webmanifest prefix</source>
-      </trans-unit>
       <trans-unit id="settings.page.webmanifest.theme_color">
         <source>Webmanifest theme color</source>
       </trans-unit>
@@ -59,9 +56,6 @@
       </trans-unit>
       <trans-unit id="settings.page.webmanifest.scope">
         <source>Scope</source>
-      </trans-unit>
-      <trans-unit id="settings.page.webmanifest.icons.file.type">
-        <source>File type</source>
       </trans-unit>
       <trans-unit id="settings.webmanifest.display">
         <source>Display</source>

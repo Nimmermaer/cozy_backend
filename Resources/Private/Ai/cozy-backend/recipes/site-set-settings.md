@@ -9,7 +9,7 @@ examples:
   - Configuration/Sets/Default/config.yaml
   - Configuration/Sets/Default/settings.definitions.yaml
   - Configuration/Sets/Default/settings.yaml
-  - Configuration/Yaml/Site/config.yaml
+  - Configuration/Sets/Default/route-enhancers.yaml
 anti_pattern: "TypoScript constants in sys_template records; values duplicated across many TSconfig files."
 ---
 ## Solution
