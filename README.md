@@ -153,6 +153,25 @@ composer req mblunck/cozy-backend --dev
 
 Once installed, include the **Cozy Backend** SiteSet in your site configuration to activate the examples.
 
+### Example page tree
+
+The extension ships a page tree with one page per example (`Initialisation/data.xml`) and a
+site configuration for it (`Initialisation/Site/cozy-backend/`). Every page starts with a text that
+explains what you see and which file builds it. Import it once:
+
+```bash
+vendor/bin/typo3 extension:setup -e cozy_backend
+```
+
+If the pages do not appear (the automatic import is known to fail in some setups), import them directly:
+
+```bash
+vendor/bin/typo3 impexp:import EXT:cozy_backend/Initialisation/data.xml
+```
+
+Afterwards check `rootPageId` in `config/sites/cozy-backend/config.yaml`. The planned content of
+every page is described in [Documentation/ExamplePages.md](Documentation/ExamplePages.md).
+
 ### Frontend assets: release vs. Git clone
 
 The built CSS and JavaScript (`Resources/Public/Assets/`) are **not** part of the branches.

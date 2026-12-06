@@ -1,0 +1,17 @@
+# Site of the example page tree (Initialisation/data.xml).
+# Copied to config/sites/cozy-backend/ by "typo3 extension:setup".
+# Check rootPageId after the import: it must be the uid of the page "Cozy Backend".
+rootPageId: 1
+base: /
+websiteTitle: 'Cozy Backend'
+dependencies:
+  - mblunck/cozy-backend
+languages:
+  -
+    title: Deutsch
+    enabled: true
+    languageId: 0
+    base: /
+    locale: de_DE.UTF-8
+    navigationTitle: Deutsch
+    flag: de
