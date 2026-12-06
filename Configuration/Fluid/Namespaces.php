@@ -2,11 +2,10 @@
 
 declare(strict_types=1);
 
-use Mblunck\CozyBackend\Component\ComponentCollection;
-
 return [
     'cozybackend' => [
-        ComponentCollection::class,
+        // Component collection, see Configuration/Fluid/ComponentCollections.php
+        'Mblunck\\CozyBackend\\Components',
         'Mblunck\\CozyBackend\\ViewHelper',
     ],
 ];
