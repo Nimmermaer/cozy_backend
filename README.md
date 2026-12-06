@@ -25,6 +25,7 @@ Introduced in TYPO3 v13.1, **SiteSets** allow for a cleaner, more modular config
 - Centralized setup and reusable configuration.
 - Simplified management of PageTS, UserTS, and TypoScript.
 - Better separation of concerns in global project architecture.
+- Route enhancers shipped with the set in `route-enhancers.yaml` (TYPO3 14.1+), merged into every site that depends on it.
 
 ### 2. TypoScript `PAGEVIEW` Syntax
 Demonstrates the modern way of page rendering:
