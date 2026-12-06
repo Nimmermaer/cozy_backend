@@ -63,6 +63,23 @@ Modern content element development without Extbase:
 
 ---
 
+## Versioning
+
+Releases follow `MAJOR.MINOR.PATCH`, adapted to an educational extension:
+
+| Part  | Raised when | Example |
+|-------|-------------|---------|
+| MAJOR | a new TYPO3 LTS is supported. MAJOR always equals the TYPO3 major version. | `14.0.0` for TYPO3 14 |
+| MINOR | a new example is added, or an existing example gains a new function | a hook example is rewritten as a PSR-14 event listener |
+| PATCH | an example is fixed without changing what it shows; documentation and dependency constraints | a broken TypoScript path is corrected |
+
+Because MAJOR is bound to TYPO3, an example can change or be removed in a MINOR release.
+Pin the version you saw in a talk (`composer req mblunck/cozy-backend:~14.1.0 --dev`) if you want to follow along exactly.
+
+Releases are created with the GitHub workflow *Release* (`patch` or `minor`); it raises the version, tags it and publishes the release notes.
+
+---
+
 ## Installation
 
 ```bash
