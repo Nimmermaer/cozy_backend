@@ -11,7 +11,7 @@ examples:
   - Configuration/Fluid/Namespaces.php
   - Resources/Private/Components/Atoms/Button/Button.fluid.html
   - Resources/Private/PageView/Pages/Sidebar.fluid.html
-  - Tokens/designTokens.json
+  - Resources/Private/DesignTokens/designTokens.json
 anti_pattern: "Copy-pasted partials with dozens of arguments; custom ViewHelper classes for pure markup."
 ---
 ## Solution
