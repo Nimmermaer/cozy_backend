@@ -15,7 +15,6 @@ use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Database\Query\Restriction\FrontendRestrictionContainer;
 use TYPO3\CMS\Core\Domain\RecordFactory;
-use TYPO3\CMS\Core\Domain\RecordInterface;
 use TYPO3\CMS\Core\Pagination\ArrayPaginator;
 use TYPO3\CMS\Core\Pagination\SimplePagination;
 use TYPO3\CMS\Core\View\ViewFactoryData;
@@ -101,7 +100,8 @@ final class ElementListUserFunc
             )
         );
 
-        $singlePid = $this->getPageUid($settings['singlePid'] ?? null);
+        // relationship=manyToOne in the FlexForm: a resolved page record or null
+        $singlePid = ($settings['singlePid'] ?? null)?->getUid() ?? 0;
         if ($singlePid > 0) {
             $queryBuilder->andWhere(
                 $queryBuilder->expr()->eq('pid', $queryBuilder->createNamedParameter($singlePid, Connection::PARAM_INT))
@@ -116,26 +116,6 @@ final class ElementListUserFunc
         }
 
         return $queryBuilder->executeQuery()->fetchAllAssociative();
-    }
-
-    /**
-     * The group field arrives resolved (a collection of page records) or raw ("12" / "pages_12").
-     */
-    private function getPageUid(mixed $value): int
-    {
-        if (is_iterable($value)) {
-            foreach ($value as $page) {
-                return $page instanceof RecordInterface ? $page->getUid() : $this->getPageUid($page);
-            }
-            return 0;
-        }
-        if ($value instanceof RecordInterface) {
-            return $value->getUid();
-        }
-        if (is_string($value)) {
-            $value = preg_replace('/^pages_/', '', explode(',', $value)[0]);
-        }
-        return is_numeric($value) ? (int)$value : 0;
     }
 
     private function getView(ServerRequestInterface $request): ViewInterface
