@@ -20,11 +20,17 @@
 	},
 	"require-dev": {
 		"helmich/typo3-typoscript-lint": "^3.3",
-		"symfony/translation": "^7.0"
+		"symfony/translation": "^7.0",
+		"phpunit/phpunit": "^11.5"
 	},
 	"autoload": {
 		"psr-4": {
 			"Mblunck\\CozyBackend\\": "Classes/"
+		}
+	},
+	"autoload-dev": {
+		"psr-4": {
+			"Mblunck\\CozyBackend\\Tests\\": "Tests/"
 		}
 	},
 	"extra": {

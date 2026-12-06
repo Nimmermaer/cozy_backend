@@ -65,10 +65,11 @@ mkdir -p .claude/skills
 ln -s ../../vendor/mblunck/cozy-backend/Resources/Private/Ai/cozy-backend .claude/skills/cozy-backend
 ```
 
-Validate the recipes (frontmatter, ids, example paths; also runs in CI):
+Check the recipes (frontmatter, ids, example paths, decision tree; also runs in CI):
 
 ```
-php Build/Scripts/validate-recipes.php
+composer install
+vendor/bin/phpunit
 ```
 
 [stefanfroemken/changelog-mcp](https://github.com/froemken/changelog-mcp) searches the TYPO3 core
