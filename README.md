@@ -46,7 +46,15 @@ Modern content element development without Extbase:
 - Use of DataProcessors for flexible data preparation.
 
 
-### 5. AI support: core-first recipes and a Claude skill
+### 5. Favicons maintainable in the backend
+Favicons are rendered by a readable Fluid template (`Resources/Private/PageView/Head/Favicons.fluid.html`),
+included as `FLUIDTEMPLATE` in `page.headerData`:
+- The folder comes from the site setting `page.favicons.path`, which admins and integrators change in the backend (Site Settings).
+- Default: the versioned icons in `EXT:cozy_backend/Resources/Public/Icons/`.
+- Custom icons: upload them with the same file names and set e.g. `FAL:1:/favicons/` – since TYPO3 14, `f:uri.resource` resolves `FAL:` identifiers.
+- The web manifest lists its icons from the same folder; no static routes are needed.
+
+### 6. AI support: core-first recipes and a Claude skill
 AI assistants tend to build new content elements, Extbase plugins or XCLASSes for editor wishes that
 TYPO3 already solves with configuration. This extension ships its examples as **machine-readable recipes**
 plus a **Claude skill** that makes the assistant check the core solution first.
