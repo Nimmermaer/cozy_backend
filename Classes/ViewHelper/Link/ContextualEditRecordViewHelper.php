@@ -20,7 +20,6 @@ use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractTagBasedViewHelper;
  */
 final class ContextualEditRecordViewHelper extends AbstractTagBasedViewHelper
 {
-    #[Override]
     protected $tagName = 'typo3-backend-contextual-record-edit-trigger';
 
     public function __construct(

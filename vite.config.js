@@ -19,38 +19,16 @@ export default defineConfig({
     rollupOptions: {
       input: {
         'main': resolve(__dirname, 'Resources/Private/Assets/JavaScript/main.js'),
-        'custom': resolve(__dirname, 'Resources/Private/Assets/JavaScript/custom.js'),
-
-        // Mobile Setup
-        'mobile-bundle': resolve(__dirname, 'Resources/Private/Mobile/Pages/Assets/main.ts'),
-        'mobile-sw': resolve(__dirname, 'Resources/Private/Mobile/Pages/Assets/service-worker.ts'),
+        'custom': resolve(__dirname, 'Resources/Private/Assets/JavaScript/custom.js')
       },
 
       output: {
-        entryFileNames: (chunkInfo) => {
-          // 1. Spezielle Behandlung für den Service Worker
-          if (chunkInfo.name === 'mobile-sw') {
-            // Resultat: Resources/Public/Assets/Mobile/sw.js
-            return 'Assets/Mobile/sw.js';
-          }
-
-          // 2. Andere Mobile Dateien (z.B. mobile-bundle)
-          if (chunkInfo.name.startsWith('mobile-')) {
-            const name = chunkInfo.name.replace('mobile-', '');
-            // Resultat: Resources/Public/Assets/Mobile/bundle.js
-            return `Assets/Mobile/${name}.js`;
-          }
-          return 'Assets/JavaScript/[name].js';
-        },
+        entryFileNames: 'Assets/JavaScript/[name].js',
 
         assetFileNames: (assetInfo) => {
           const assetName = assetInfo.names ? assetInfo.names[0] : (assetInfo.name || '');
 
           if (assetName.endsWith('.css')) {
-            // Mobile CSS Logik
-            if (assetName.includes('mobile') || assetName.includes('bundle')) {
-              return 'Assets/Mobile/Css/[name][extname]';
-            }
             // Standard Backend CSS
             return 'Assets/Css/[name][extname]';
           }

@@ -5,11 +5,9 @@
 	"license": [
 		"GPL-2.0-or-later"
 	],
-	"version": "1.0.0",
 	"require": {
-		"php": "^8.5",
-		"typo3/cms-core": "*",
-		"minishlink/web-push": "*",
+		"php": "^8.2",
+		"typo3/cms-core": "^14.0",
 		"praetorius/vite-asset-collector": "*"
 	},
 	"require-dev": {
