@@ -11,15 +11,17 @@ export default defineConfig({
     outDir: 'Resources/Public',
     emptyOutDir: false,
 
-    // Verhindert Konflikte im Watch-Modus, da wir in Unterordner von Resources schreiben
-    watch: {
+    // Watch-Modus nur mit "vite build --watch" (npm run watch). Ein festes
+    // watch-Objekt würde auch "npm run build" in den Watch-Modus schicken,
+    // der Build endet dann nie (z. B. in der CI).
+    // Ausschluss verhindert Konflikte, da wir in Unterordner von Resources schreiben.
+    watch: process.argv.includes('--watch') ? {
       exclude: ['Resources/Public/**']
-    },
+    } : null,
 
     rollupOptions: {
       input: {
         'main': resolve(__dirname, 'Resources/Private/Assets/JavaScript/main.js'),
-        'custom': resolve(__dirname, 'Resources/Private/Assets/JavaScript/custom.js')
       },
 
       output: {
@@ -36,14 +38,6 @@ export default defineConfig({
           // Fallback für Bilder/Fonts
           return 'Assets/[name][extname]';
         }
-      },
-
-      onwarn(warning, warn) {
-        // Ignoriere Eval-Warnungen von htmx
-        if (warning.code === 'EVAL' && warning.id?.includes('htmx.org')) {
-          return;
-        }
-        warn(warning);
       },
     }
   }

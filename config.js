@@ -7,9 +7,9 @@ const StyleDictionary = require('style-dictionary');
 const outputDir = 'Resources/Private/Assets/Scss/';
 
 StyleDictionary.extend({
-  // Quelle: Wir suchen im './tokens/' Ordner nach allen JSON-Dateien
+  // Quelle: der Figma-Export in Resources/Private/DesignTokens/
   source: [
-    './Tokens/**/*.json'
+    './Resources/Private/DesignTokens/*.json'
   ],
 
   platforms: {

@@ -28,8 +28,8 @@ jobs:
           set -euo pipefail
           git ls-files -z '*.php' | xargs -0 -n1 -P4 php -l > /dev/null
 
-  recipes:
-    name: AI recipes
+  tests:
+    name: Unit tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -38,10 +38,36 @@ jobs:
         with:
           php-version: '8.2'
           coverage: none
-          tools: none
+          tools: composer
 
-      - name: Validate recipes (frontmatter, ids, example paths)
-        run: php Build/Scripts/validate-recipes.php
+      - name: Install dependencies
+        run: composer update --no-interaction --no-progress --prefer-dist --no-scripts --no-plugins
+
+      - name: Run unit tests (AI recipes)
+        run: vendor/bin/phpunit
+
+  frontend:
+    name: Frontend build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Build assets
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          npm run build
+
+      - name: Check the files included by TypoScript
+        run: |
+          set -euo pipefail
+          test -s Resources/Public/Assets/JavaScript/main.js
+          test -s Resources/Public/Assets/Css/main.css
 
   composer:
     name: composer.json

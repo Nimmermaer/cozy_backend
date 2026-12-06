@@ -4,17 +4,23 @@
 <f:argument name="variant" type="string" optional="{true}" default="primary" />
 <f:argument name="size" type="string" optional="{true}" default="md" />
 <f:argument name="type" type="string" optional="{true}" default="button" />
+<f:argument name="link" type="string" optional="{true}" default="" description="Typolink parameter. If set, the button is rendered as a link." />
 
-<button type="{type}"
-        class="btn btn-{variant} btn-{size}"
-        style="background-color: {designTokens.color.brand.primary.value}; border-color: {designTokens.color.brand.primary.value};">
+<f:comment>
+    Only the primary variant takes its colour from the design tokens,
+    all other variants keep the Bootstrap colours of their class.
+</f:comment>
+<f:variable name="style"><f:if condition="{variant} == 'primary'">background-color: {designTokens.color.primary.value}; border-color: {designTokens.color.primary.value};</f:if></f:variable>
+<f:variable name="label"><f:if condition="{text}"><f:then>{text}</f:then><f:else><f:slot /></f:else></f:if></f:variable>
 
-    <f:if condition="{text}">
-        <f:then>{text}</f:then>
-        <f:else>
-            <f:slot />
-        </f:else>
-    </f:if>
-</button>
+<f:if condition="{link}">
+    <f:then>
+        <f:comment>A link styled as a button; a button inside a link would be invalid HTML.</f:comment>
+        <f:link.typolink parameter="{link}" class="btn btn-{variant} btn-{size}" additionalAttributes="{style: style}">{label -> f:format.raw()}</f:link.typolink>
+    </f:then>
+    <f:else>
+        <button type="{type}" class="btn btn-{variant} btn-{size}" style="{style}">{label -> f:format.raw()}</button>
+    </f:else>
+</f:if>
 
 </html>

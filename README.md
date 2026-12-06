@@ -65,26 +65,11 @@ mkdir -p .claude/skills
 ln -s ../../vendor/mblunck/cozy-backend/Resources/Private/Ai/cozy-backend .claude/skills/cozy-backend
 ```
 
-Validate the recipes (frontmatter, ids, example paths; also runs in CI):
+Check the recipes (frontmatter, ids, example paths, decision tree; also runs in CI):
 
 ```
-php Build/Scripts/validate-recipes.php
-```
-
-**MCP:** there is no own MCP server. [hn/typo3-mcp-server](https://github.com/hauptsacheNet/typo3-mcp-server)
-lets an AI edit content in workspaces with the rights of a backend user and respects TCEFORM, item lists,
-TCAdefaults and permissions – a clean editor backend is also a clean AI interface (recipe `ai-ready-backend`).
-If it is installed and TYPO3 runs in **Development** context, cozy_backend adds two read-only developer
-tools (registered in `Configuration/Services.php`):
-
-| Tool | Purpose |
-|---|---|
-| `GetBackendRecipe(id?)` | Decision tree and core-first recipes from this extension |
-| `GetPageTsConfig(pageId, path?)` | Effective page TSconfig of a page (admins only) |
-
-```
-vendor/bin/typo3 mcp:test GetBackendRecipe '{"id":"tceform-hide-rename"}'
-vendor/bin/typo3 mcp:test GetPageTsConfig '{"pageId":1,"path":"TCEFORM.tt_content"}'
+composer install
+vendor/bin/phpunit
 ```
 
 [stefanfroemken/changelog-mcp](https://github.com/froemken/changelog-mcp) searches the TYPO3 core
@@ -122,6 +107,32 @@ composer req mblunck/cozy-backend --dev
 ```
 
 Once installed, include the **Cozy Backend** SiteSet in your site configuration to activate the examples.
+
+### Frontend assets: release vs. Git clone
+
+The built CSS and JavaScript (`Resources/Public/Assets/`) are **not** part of the branches.
+The release workflow builds them and adds them only to the tagged release commit.
+
+| Source | Assets included | What to do |
+|---|---|---|
+| Composer (Packagist), from release 14.2.0 | yes | nothing |
+| `git checkout <tag>`, from 14.2.0 | yes | nothing |
+| Releases before 14.2.0 (incl. all 13.x releases) | **no** | build them yourself (see below) |
+| `git clone` of `main` or `13.x` | **no** | build them yourself (see below) |
+| Composer with a branch, e.g. `dev-main` | **no** | build them in `vendor/mblunck/cozy-backend` |
+
+Without the build the frontend has no styling and no JavaScript; the backend examples work anyway.
+
+Build the assets (Node.js 22):
+
+```bash
+npm ci
+npm run build   # one-time build
+npm run watch   # rebuild on changes while developing
+```
+
+The build also generates the SCSS variables from the design tokens
+(`Resources/Private/DesignTokens/designTokens.json`, the Figma export).
 
 ---
 

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Mblunck\CozyBackend\UserFunc;
 
 use Doctrine\DBAL\Exception;
+use Mblunck\CozyBackend\Processors\SortingItemsProcessor;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Attribute\AsAllowedCallable;
 use TYPO3\CMS\Core\Context\Context;
@@ -17,9 +18,11 @@ use TYPO3\CMS\Core\Domain\RecordFactory;
 use TYPO3\CMS\Core\Domain\RecordInterface;
 use TYPO3\CMS\Core\Pagination\ArrayPaginator;
 use TYPO3\CMS\Core\Pagination\SimplePagination;
+use TYPO3\CMS\Core\View\ViewFactoryData;
 use TYPO3\CMS\Core\View\ViewFactoryInterface;
+use TYPO3\CMS\Core\View\ViewInterface;
 
-final class ElementListUserFunc extends UserFuncHelper
+final class ElementListUserFunc
 {
     /**
      * Query parameter of the pagination links (Molecules/Pagination component):
@@ -27,21 +30,14 @@ final class ElementListUserFunc extends UserFuncHelper
      */
     public const PARAMETER_NAMESPACE = 'tx_cozybackend_list';
 
-    /**
-     * Columns an editor may choose for sorting in the FlexForm (see SortingItemsProcessor).
-     */
-    private const ALLOWED_SORTINGS = ['crdate', 'header'];
-
     private const ITEMS_PER_PAGE = 3;
 
     public function __construct(
-        ViewFactoryInterface $viewFactory,
+        private readonly ViewFactoryInterface $viewFactory,
         private readonly ConnectionPool $connectionPool,
         private readonly Context $context,
         private readonly RecordFactory $recordFactory,
-    ) {
-        parent::__construct($viewFactory);
-    }
+    ) {}
 
     /**
      * @throws AspectNotFoundException
@@ -113,7 +109,7 @@ final class ElementListUserFunc extends UserFuncHelper
         }
 
         $sorting = (string)($settings['sorting'] ?? '');
-        if (in_array($sorting, self::ALLOWED_SORTINGS, true)) {
+        if (in_array($sorting, SortingItemsProcessor::SORTINGS, true)) {
             $queryBuilder->orderBy($sorting, 'ASC');
         } else {
             $queryBuilder->orderBy('pid')->addOrderBy('sorting');
@@ -140,5 +136,15 @@ final class ElementListUserFunc extends UserFuncHelper
             $value = preg_replace('/^pages_/', '', explode(',', $value)[0]);
         }
         return is_numeric($value) ? (int)$value : 0;
+    }
+
+    private function getView(ServerRequestInterface $request): ViewInterface
+    {
+        return $this->viewFactory->create(new ViewFactoryData(
+            templateRootPaths: ['EXT:cozy_backend/Resources/Private/Templates'],
+            partialRootPaths: ['EXT:cozy_backend/Resources/Private/Partials'],
+            layoutRootPaths: ['EXT:cozy_backend/Resources/Private/Layouts'],
+            request: $request,
+        ));
     }
 }

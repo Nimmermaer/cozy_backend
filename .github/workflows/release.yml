@@ -4,8 +4,13 @@
 # 1. Actions > Release > Run workflow, choose "patch" or "minor" (or "current"
 #    for a first release of a new TYPO3 major). The workflow raises the version
 #    in composer.json (and ext_emconf.php, where it still exists), commits it,
-#    tags it and creates the GitHub release.
-# 2. Push a version tag by hand (e.g. 14.0.1). Only the release is created.
+#    builds the frontend assets, tags them and creates the GitHub release.
+# 2. Push a version tag by hand (e.g. 14.0.1). Only the release is created,
+#    and only if the tagged commit contains the built assets.
+#
+# Built assets (Resources/Public/Assets/) are ignored by git on the branches.
+# They exist only in the tagged commit, which sits on top of the release
+# commit of the branch; Packagist installs exactly that commit.
 #
 # Versioning rule: the major version equals the supported TYPO3 major version.
 # A new major (e.g. 15.0.0) is therefore never created automatically. The
@@ -46,7 +51,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Raise version, commit and tag
+      - name: Raise version and commit it to the branch
         id: bump
         env:
           BUMP: ${{ inputs.bump }}
@@ -83,9 +88,33 @@ jobs:
           if ! git diff --quiet; then
             git commit -am "[RELEASE] Release of version $NEXT"
           fi
-          git tag -a "$NEXT" -m "$NEXT"
-          git push origin "HEAD:${GITHUB_REF_NAME}" "refs/tags/$NEXT"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
           echo "tag=$NEXT" >> "$GITHUB_OUTPUT"
+
+      # If a later step fails, the branch already has the release commit.
+      # Run the workflow again with "current" to finish the release.
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Build frontend assets
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          npm run build
+          test -s Resources/Public/Assets/JavaScript/main.js
+          test -s Resources/Public/Assets/Css/main.css
+
+      - name: Tag a commit with the built assets
+        env:
+          TAG: ${{ steps.bump.outputs.tag }}
+        run: |
+          set -euo pipefail
+          git add --force Resources/Public/Assets/
+          git commit -m "[RELEASE] Built frontend assets for $TAG"
+          git tag -a "$TAG" -m "$TAG"
+          git push origin "refs/tags/$TAG"
 
   release:
     needs: prepare
@@ -106,6 +135,13 @@ jobs:
         run: |
           set -euo pipefail
           MAJOR="${TAG%%.*}"
+
+          for FILE in Resources/Public/Assets/JavaScript/main.js Resources/Public/Assets/Css/main.css; do
+            if [ ! -s "$FILE" ]; then
+              echo "::error::$FILE is missing in $TAG. Release with Actions > Release > Run workflow, which builds the assets."
+              exit 1
+            fi
+          done
 
           # TYPO3 >= 14.2 reads the version from composer.json (Deprecation #108345),
           # older lines keep it in ext_emconf.php. Either way it must match the tag.

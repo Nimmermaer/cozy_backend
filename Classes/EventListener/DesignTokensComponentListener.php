@@ -15,7 +15,8 @@ use TYPO3\CMS\Fluid\Event\ProvideStaticVariablesToComponentEvent;
  *
  * Static variables must not depend on runtime information such as the
  * request or the site; they may be used for static analysis. The token file
- * therefore has a fixed path. The event is dispatched on every component
+ * therefore has a fixed path. It is the Figma export and also the source of
+ * the SCSS variables (config.js, Style Dictionary). The event is dispatched on every component
  * render, so the file is read once per process.
  */
 #[AsEventListener(
@@ -24,7 +25,7 @@ use TYPO3\CMS\Fluid\Event\ProvideStaticVariablesToComponentEvent;
 final class DesignTokensComponentListener
 {
     private const COLLECTION = 'Mblunck\\CozyBackend\\Components';
-    private const TOKEN_FILE = 'EXT:cozy_backend/Tokens/designTokens.json';
+    private const TOKEN_FILE = 'EXT:cozy_backend/Resources/Private/DesignTokens/designTokens.json';
 
     /**
      * @var array<string, mixed>|null

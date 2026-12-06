@@ -16,7 +16,6 @@
 	"dependencies": {
 		"@picocss/pico": "^2.1.1",
 		"bootstrap": "^5.3.8",
-		"htmx.org": "^2.0.8",
 		"vite": "^7.3.3"
 	}
 }
