@@ -1,0 +1,14 @@
+websiteTitle: 'Cozy Backend'
+routeEnhancers:
+  PageTypeSuffix:
+    type: PageType
+    default: /
+    index: ''
+    map:
+      /: 0
+      feed.rss: 9818
+      sitemap.xml: 1533906435
+      site.webmanifest: 3478304621
+      site.mobile: 176505346
+      news.mobile: 176510296
+      service-worker.js: 176510299
