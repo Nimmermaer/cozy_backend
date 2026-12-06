@@ -11,7 +11,7 @@
         "theme_color": "{webmanifest.theme_color}",
         "background_color": "{webmanifest.background_color}",
         "icons": [
-        <f:for each="{iconSizes}" as="size" iteration="i"><f:variable name="iconPath">EXT:cozy_backend/Resources/Public/Icons/android-chrome-{size}x{size}.png</f:variable>
+        <f:for each="{iconSizes}" as="size" iteration="i"><f:variable name="iconPath">{site.settings.page.favicons.path}android-chrome-{size}x{size}.png</f:variable>
             {lb}
             "src": "{f:uri.resource(path: iconPath)}",
             "sizes": "{size}x{size}",

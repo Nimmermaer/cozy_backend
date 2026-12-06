@@ -36,6 +36,9 @@
       <trans-unit id="settings.pages.default.abstract">
         <source>Default abstract of page</source>
       </trans-unit>
+      <trans-unit id="settings.page.favicons.path">
+        <source>Favicon folder</source>
+      </trans-unit>
       <trans-unit id="settings.pages.browser.color">
         <source>Browser color for mobile</source>
       </trans-unit>

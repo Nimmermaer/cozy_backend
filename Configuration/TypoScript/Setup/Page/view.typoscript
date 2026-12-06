@@ -1,7 +1,6 @@
 page = PAGE
 page {
   typeNum = 0
-  shortcutIcon = EXT:cozy_backend/Resources/Public/Icons/favicon.ico
   10 = PAGEVIEW
   10 {
     paths {
@@ -44,20 +43,15 @@ page {
   }
 
   headerData {
-    1765049981229 = TEXT
+    1765049981229 = FLUIDTEMPLATE
     1765049981229 {
-      value (
-              <link rel="apple-touch-icon" sizes="180x180" href="{path:EXT:cozy_backend/Resources/Public/Icons/apple-touch-icon.png}">
-              <link rel="icon" type="image/png" sizes="16x16" href="{path:EXT:cozy_backend/Resources/Public/Icons/favicon-16x16.png}">
-              <link rel="icon" type="image/png" sizes="32x32" href="{path:EXT:cozy_backend/Resources/Public/Icons/android-chrome-32x32.png}">
-              <link rel="icon" type="image/png" sizes="48x48" href="{path:EXT:cozy_backend/Resources/Public/Icons/android-chrome-48x48.png}">
-              <link rel="icon" type="image/png" sizes="144x144" href="{path:EXT:cozy_backend/Resources/Public/Icons/android-chrome-144x144.png}">
-              <link rel="icon" type="image/png" sizes="192x192" href="{path:EXT:cozy_backend/Resources/Public/Icons/android-chrome-192x192.png}">
-              <link rel="mask-icon" href="{path:EXT:cozy_backend/Resources/Public/Icons/safari-pinned-tab.svg}" color="#5bbad5">
-              <meta name="theme-color" content="{$pages.browser.color}">
-              <link rel="manifest" href="/site.webmanifest" />
-      )
-      insertData = 1
+      file = EXT:cozy_backend/Resources/Private/PageView/Head/Favicons.fluid.html
+      variables {
+        faviconPath = TEXT
+        faviconPath.value = {$page.favicons.path}
+        themeColor = TEXT
+        themeColor.value = {$pages.browser.color}
+      }
     }
   }
 }

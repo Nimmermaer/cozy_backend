@@ -52,6 +52,10 @@
         <source>Default abstract of page</source>
         <target>Standard-Abstract der Seite</target>
       </trans-unit>
+      <trans-unit id="settings.page.favicons.path">
+        <source>Favicon folder</source>
+        <target>Favicon-Ordner</target>
+      </trans-unit>
       <trans-unit id="settings.pages.browser.color">
         <source>Browser color for mobile</source>
         <target>Browserfarbe für Mobilgeräte</target>
