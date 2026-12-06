@@ -108,6 +108,32 @@ composer req mblunck/cozy-backend --dev
 
 Once installed, include the **Cozy Backend** SiteSet in your site configuration to activate the examples.
 
+### Frontend assets: release vs. Git clone
+
+The built CSS and JavaScript (`Resources/Public/Assets/`) are **not** part of the branches.
+The release workflow builds them and adds them only to the tagged release commit.
+
+| Source | Assets included | What to do |
+|---|---|---|
+| Composer (Packagist), from release 14.2.0 | yes | nothing |
+| `git checkout <tag>`, from 14.2.0 | yes | nothing |
+| Releases before 14.2.0 (incl. all 13.x releases) | **no** | build them yourself (see below) |
+| `git clone` of `main` or `13.x` | **no** | build them yourself (see below) |
+| Composer with a branch, e.g. `dev-main` | **no** | build them in `vendor/mblunck/cozy-backend` |
+
+Without the build the frontend has no styling and no JavaScript; the backend examples work anyway.
+
+Build the assets (Node.js 22):
+
+```bash
+npm ci
+npm run build   # one-time build
+npm run watch   # rebuild on changes while developing
+```
+
+The build also generates the SCSS variables from the design tokens
+(`Resources/Private/DesignTokens/designTokens.json`, the Figma export).
+
 ---
 
 ## License
