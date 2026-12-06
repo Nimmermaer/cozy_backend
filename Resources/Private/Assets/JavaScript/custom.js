@@ -2,6 +2,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let deferredPrompt;
     const installButton = document.getElementById('installButton');
+    if (!installButton) {
+        return;
+    }
 
     window.addEventListener('beforeinstallprompt', (e) => {
 

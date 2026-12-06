@@ -35,6 +35,7 @@ routeEnhancers:
     map:
       /: 0
       sitemap.xml: 1533906435
+      site.webmanifest: 3478304621
 websiteTitle: 'Cozy Backend'
 dependencies:
   - mblunck/cozy-backend

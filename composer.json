@@ -6,7 +6,12 @@
     "GPL-2.0-or-later"
   ],
   "require": {
-    "typo3/cms-core": "^13.4"
+    "typo3/cms-backend": "^13.4",
+    "typo3/cms-core": "^13.4",
+    "typo3/cms-extbase": "^13.4",
+    "typo3/cms-fluid-styled-content": "^13.4",
+    "typo3/cms-frontend": "^13.4",
+    "typo3/cms-seo": "^13.4"
   },
   "suggest": {
     "hn/typo3-mcp-server": "Adds the developer tools GetBackendRecipe and GetPageTsConfig to its MCP server (Development context only)",

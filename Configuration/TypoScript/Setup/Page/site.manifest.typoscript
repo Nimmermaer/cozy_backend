@@ -28,7 +28,7 @@ site\.webmanifest {
             )
 
             # Insert available icon sizes here
-            value = 36x36, 48x48, 72x72, 96x96, 144x144, 192x192, 256x256, 384x384, 512x512
+            value = 144x144, 192x192, 384x384, 512x512
             split {
                 token = ,
                 wrap = {|},|*|{|},|*|{|}

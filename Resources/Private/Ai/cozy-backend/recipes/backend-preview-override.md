@@ -21,7 +21,7 @@ templates.typo3/cms-backend.100 = my-vendor/my-site:Resources/Private/TemplateOv
 ```
 
 ## Pitfalls
-- Never ship `<f:debug>` in previews.
+- The `<f:debug>` in this extension's text preview is a deliberate teaching aid (shows which properties are available) – remove it in real projects.
 - Template overrides of core files break silently on updates – prefer the per-CType preview.
 
 ## References

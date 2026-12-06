@@ -5,7 +5,6 @@
 @import 'EXT:cozy_backend/Configuration/TsConfig/Page/Mod/Wizard/NewContentElementWizard.tsconfig'
 @import 'EXT:cozy_backend/Configuration/TsConfig/Page/Mod/WebList/Configuration.tsconfig'
 @import 'EXT:cozy_backend/Configuration/TsConfig/Page/Mod/WebInfo/Configuration.tsconfig'
-@import 'EXT:cozy_backend/Configuration/TsConfig/Page/Mod/WebInfo/Configuration.tsconfig'
 @import 'EXT:cozy_backend/Configuration/TsConfig/Page/Mod/Recycler/Configuration.tsconfig'
 
 templates {
