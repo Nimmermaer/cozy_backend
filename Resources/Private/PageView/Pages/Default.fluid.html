@@ -7,10 +7,10 @@
 <f:section name="Main">
     <div class="container cozybackend-5">
 
-        <f:comment>Das eigentliche TYPO3 Content Rendering</f:comment>
+        <f:comment>Content rendering: f:render.contentArea renders every record of the column with its TypoScript (TYPO3 14)</f:comment>
         <div class="row">
             <div class="col-12">
-                <f:render arguments="{records: content.main.records}" partial="Content"/>
+                <f:render.contentArea contentArea="{content.main}"/>
             </div>
         </div>
 

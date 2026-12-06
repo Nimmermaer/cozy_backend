@@ -6,15 +6,15 @@
 <f:section name="Main">
         <f:if condition="{content.header.records}">
             <header class="content-header mb-5">
-                <f:render arguments="{records: content.header.records}" partial="Content"/>
+                <f:render.contentArea contentArea="{content.header}"/>
             </header>
         </f:if>
         <div class="row">
             <aside class="col-12 col-lg-4">
-                <f:render arguments="{records: content.sidebar.records}" partial="Content"/>
+                <f:render.contentArea contentArea="{content.sidebar}"/>
             </aside>
             <div class="col-12 col-lg-8">
-                <f:render arguments="{records: content.main.records}" partial="Content"/>
+                <f:render.contentArea contentArea="{content.main}"/>
             </div>
         </div>
 </f:section>
