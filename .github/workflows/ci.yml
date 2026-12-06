@@ -28,6 +28,21 @@ jobs:
           set -euo pipefail
           git ls-files -z '*.php' | xargs -0 -n1 -P4 php -l > /dev/null
 
+  recipes:
+    name: AI recipes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+          tools: none
+
+      - name: Validate recipes (frontmatter, ids, example paths)
+        run: php Build/Scripts/validate-recipes.php
+
   composer:
     name: composer.json
     runs-on: ubuntu-latest

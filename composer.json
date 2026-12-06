@@ -15,6 +15,10 @@
 		"typo3/cms-frontend": "^14.3",
 		"typo3/cms-seo": "^14.3"
 	},
+	"suggest": {
+		"hn/typo3-mcp-server": "Adds the developer tools GetBackendRecipe and GetPageTsConfig to its MCP server (Development context only)",
+		"stefanfroemken/changelog-mcp": "Lets the AI skill verify the version notes of the recipes against the TYPO3 core changelogs"
+	},
 	"require-dev": {
 		"helmich/typo3-typoscript-lint": "^3.3",
 		"symfony/translation": "^7.0"
