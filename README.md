@@ -38,17 +38,7 @@ Shows how to tailor the TYPO3 Backend without relying on outdated patterns:
 - **EventListeners:** Extending the PageLayout and other core components using the PSR-14 Event API (no XCLASS required).
 - **PageTS/UserTS:** Pre-filling content elements and streamlining editor workflows.
 
-### 4. PHP 8 Attributes & Interceptors
-Innovative use of PHP 8 features within TYPO3:
-- **Custom Attributes:** Using PHP Attributes (e.g., `#[TrackExport]`) to annotate controller actions.
-- **Tracking Interceptor:** A PSR-14 EventListener that uses Reflection to detect attributes and trigger asynchronous tasks.
-
-### 5. Asynchronous Processing (Message Queue)
-Example of background task handling:
-- Uses the TYPO3/Symfony Messenger integration for asynchronous logging and tracking.
-- Demonstrates how to dispatch and handle messages in a clean, decoupled way.
-
-### 6. Lightweight Content Elements
+### 4. Lightweight Content Elements
 Modern content element development without Extbase:
 - TCA-only content elements.
 - Pure Fluid-based rendering for maximum performance.
@@ -58,7 +48,7 @@ Modern content element development without Extbase:
 ## Technical Highlights
 
 - **PHP 8.2+** features (Attributes, Arrow Functions, etc.).
-- **TYPO3 v14** Core APIs (SiteSets, Event API, Messenger).
+- **TYPO3 v14** Core APIs (SiteSets, Event API).
 - **Vite** integration for modern frontend asset handling.
 
 ---
