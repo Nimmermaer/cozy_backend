@@ -7,8 +7,6 @@ services:
     resource: '../Classes/*'
     exclude:
       - '../Classes/Domain/Model/*'
-      # Registered in Services.php, only if hn/typo3-mcp-server is installed
-      - '../Classes/Mcp/*'
 
   Mblunck\CozyBackend\UserFunc\ElementListUserFunc:
     public: true

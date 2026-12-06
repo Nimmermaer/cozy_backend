@@ -7,8 +7,8 @@ namespace Mblunck\CozyBackend\Ai;
 /**
  * Reads the core-first recipes in Resources/Private/Ai/cozy-backend/recipes.
  *
- * Plain PHP without TYPO3 dependencies, so it can be used by the MCP tools
- * as well as by Build/Scripts/validate-recipes.php.
+ * Plain PHP without TYPO3 dependencies, so it can be used by
+ * Build/Scripts/validate-recipes.php.
  */
 final class RecipeRepository
 {

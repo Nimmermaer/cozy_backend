@@ -71,22 +71,6 @@ Validate the recipes (frontmatter, ids, example paths; also runs in CI):
 php Build/Scripts/validate-recipes.php
 ```
 
-**MCP:** there is no own MCP server. [hn/typo3-mcp-server](https://github.com/hauptsacheNet/typo3-mcp-server)
-lets an AI edit content in workspaces with the rights of a backend user and respects TCEFORM, item lists,
-TCAdefaults and permissions – a clean editor backend is also a clean AI interface (recipe `ai-ready-backend`).
-If it is installed and TYPO3 runs in **Development** context, cozy_backend adds two read-only developer
-tools (registered in `Configuration/Services.php`):
-
-| Tool | Purpose |
-|---|---|
-| `GetBackendRecipe(id?)` | Decision tree and core-first recipes from this extension |
-| `GetPageTsConfig(pageId, path?)` | Effective page TSconfig of a page (admins only) |
-
-```
-vendor/bin/typo3 mcp:test GetBackendRecipe '{"id":"tceform-hide-rename"}'
-vendor/bin/typo3 mcp:test GetPageTsConfig '{"pageId":1,"path":"TCEFORM.tt_content"}'
-```
-
 [stefanfroemken/changelog-mcp](https://github.com/froemken/changelog-mcp) searches the TYPO3 core
 changelogs (`search_changelogs`); the skill uses it, if available, to verify the version notes of the recipes.
 
