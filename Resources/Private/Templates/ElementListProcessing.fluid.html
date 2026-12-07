@@ -1,0 +1,25 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+<f:layout name="Default"/>
+
+<f:section name="Main">
+    <f:comment>
+        dataProcessing variant: database-query fetches the elements, its nested
+        record-transformation turns each row into {element.record}, PaginationProcessor
+        paginates them. Same output as the USER variant, no own query code.
+    </f:comment>
+    <div class="cozybackend-list" id="{pagination.section}">
+        <ul class="list-group mb-4">
+            <f:for as="element" each="{pagination.items}">
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>{element.record -> f:render.text(field: 'header')}</span>
+                    <span class="badge bg-secondary rounded-pill">ID: {element.record.uid}</span>
+                </li>
+            </f:for>
+        </ul>
+        <cozybackend:molecules.pagination pagination="{pagination}" />
+    </div>
+</f:section>
+</html>

@@ -77,14 +77,17 @@ drafts for these elements.
 
 ## Element Liste
 
-- Elements: plugin *Element Liste*, sorting "Titel", page "Layout-Varianten" (so the list has
-  enough elements for the pagination with 3 per page).
+- Elements: plugin *Element Liste* and content element *Element Liste (dataProcessing)*, both
+  with sorting "Titel" and page "Layout-Varianten" (enough elements for the pagination with 3 per page).
 
-> **Was du siehst:** In der FlexForm Sortierung und Seite wählen; im Frontend eine Liste mit Seitenumschaltung.
-> **So ist es gebaut:** Die Sortierungen liefert ein Items-Processor, das Seitenfeld nutzt
-> `relationship = manyToOne` – die Record API liefert direkt einen Seiten-Datensatz.
-> **Dateien:** `Configuration/FlexForms/cozy_backend_list.xml`, `Classes/Processors/SortingItemsProcessor.php`,
-> `Classes/UserFunc/ElementListUserFunc.php`
+> **Was du siehst:** Zweimal dieselbe Liste mit Seitenumschaltung – einmal als Plugin, einmal als
+> einfaches Inhaltselement. Die FlexForm ist identisch.
+> **So ist es gebaut:** Links der klassische Weg: ein `USER`-Objekt ruft PHP auf, das die FlexForm liest,
+> die Datenbank abfragt und rendert. Rechts TYPO3 14: nur TypoScript mit den Core-Processors
+> `database-query` und `record-transformation`. Nur die Pagination braucht eine kleine Klasse – der
+> Core hat sie als `SlidingWindowPagination`, aber nicht als Processor.
+> **Dateien:** `Classes/UserFunc/ElementListUserFunc.php`, `Configuration/TypoScript/Setup/Contentelements.typoscript`,
+> `Classes/DataProcessing/PaginationProcessor.php`, `Classes/Pagination/ContentElementPagination.php`
 
 ## Seiteneigenschaften
 

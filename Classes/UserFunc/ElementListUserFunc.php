@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Mblunck\CozyBackend\UserFunc;
 
 use Doctrine\DBAL\Exception;
+use Mblunck\CozyBackend\Pagination\ContentElementPagination;
 use Mblunck\CozyBackend\Processors\SortingItemsProcessor;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Attribute\AsAllowedCallable;
@@ -15,27 +16,29 @@ use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Database\Query\Restriction\FrontendRestrictionContainer;
 use TYPO3\CMS\Core\Domain\RecordFactory;
-use TYPO3\CMS\Core\Pagination\ArrayPaginator;
-use TYPO3\CMS\Core\Pagination\SimplePagination;
 use TYPO3\CMS\Core\View\ViewFactoryData;
 use TYPO3\CMS\Core\View\ViewFactoryInterface;
 use TYPO3\CMS\Core\View\ViewInterface;
 
+/**
+ * The classic way: a USER content object calls this method, which reads the
+ * FlexForm, queries the database, paginates and renders a Fluid view itself.
+ *
+ * Compare with the content element cozybackend_list_dataprocessing, which does
+ * the same with the core processors database-query and record-transformation
+ * plus PaginationProcessor (Configuration/TypoScript/Setup/Contentelements.typoscript).
+ */
 final class ElementListUserFunc
 {
-    /**
-     * Query parameter of the pagination links (Molecules/Pagination component):
-     * tx_cozybackend_list[element]=<content uid>&tx_cozybackend_list[page]=<n>
-     */
-    public const PARAMETER_NAMESPACE = 'tx_cozybackend_list';
-
     private const ITEMS_PER_PAGE = 3;
+    private const MAXIMUM_NUMBER_OF_LINKS = 5;
 
     public function __construct(
         private readonly ViewFactoryInterface $viewFactory,
         private readonly ConnectionPool $connectionPool,
         private readonly Context $context,
         private readonly RecordFactory $recordFactory,
+        private readonly ContentElementPagination $contentElementPagination,
     ) {}
 
     /**
@@ -52,32 +55,20 @@ final class ElementListUserFunc
         $flexForm = $record->has('pi_flexform') ? $record->get('pi_flexform') : null;
         $settings = $flexForm?->has('settings') ? (array)$flexForm->get('settings') : [];
 
-        $paginator = new ArrayPaginator(
-            $this->getElements($settings),
-            $this->getCurrentPageNumber($request, $record->getUid()),
-            self::ITEMS_PER_PAGE
-        );
         $view = $this->getView($request);
         $view->assignMultiple([
             'data' => $record,
-            'paginator' => $paginator,
-            'pagination' => new SimplePagination($paginator),
+            'pagination' => $this->contentElementPagination->paginate(
+                $this->getElements($settings),
+                $request,
+                $record->getUid(),
+                self::ITEMS_PER_PAGE,
+                self::MAXIMUM_NUMBER_OF_LINKS,
+                'tx_cozybackend_page',
+            ),
         ]);
 
         return $view->render($conf['templateName']);
-    }
-
-    /**
-     * The page number only applies to the element whose uid is in the link,
-     * so several lists on one page paginate independently.
-     */
-    private function getCurrentPageNumber(ServerRequestInterface $request, int $contentUid): int
-    {
-        $arguments = $request->getQueryParams()[self::PARAMETER_NAMESPACE] ?? [];
-        if (!is_array($arguments) || (int)($arguments['element'] ?? 0) !== $contentUid) {
-            return 1;
-        }
-        return max(1, (int)($arguments['page'] ?? 1));
     }
 
     /**
