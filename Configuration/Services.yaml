@@ -13,3 +13,8 @@ services:
 
   Mblunck\CozyBackend\Processors\SortingItemsProcessor:
     public: true
+
+  Mblunck\CozyBackend\DataProcessing\PaginationProcessor:
+    tags:
+      - name: 'data.processor'
+        identifier: 'cozy-backend/pagination'

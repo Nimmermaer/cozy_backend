@@ -52,9 +52,13 @@ Activate the **Cozy Backend** site set in your site first.
 - *See it:* with the *Sidebar* backend layout, the header column accepts only *Slider* elements.
 - *Built with:* `allowedContentTypes` in the backend layout (`Configuration/TsConfig/Page/Mod/WebLayout/BackendLayouts/Sidebar.tsconfig`), rendering with the Fluid components `molecules.slider` and `atoms.slide`.
 
-**Element List plugin**
-- *See it:* plugin *Element Liste*: in the FlexForm choose a sorting and a page; the frontend shows the elements with pagination.
-- *Built with:* `registerPlugin()` with a FlexForm (`Configuration/FlexForms/cozy_backend_list.xml`); the sorting options come from an items processor (`Classes/Processors/SortingItemsProcessor.php`); the page field uses `relationship = manyToOne`, so the Record API returns one page record. Rendering: `Classes/UserFunc/ElementListUserFunc.php` and the component `molecules.pagination`.
+**Element List – USER and dataProcessing side by side**
+- *See it:* plugin *Element Liste* and content element *Element Liste (dataProcessing)* with the same FlexForm (sorting, page) and the same output: a list with a sliding-window pagination.
+- *Built with:*
+  - **USER (the classic way):** `Classes/UserFunc/ElementListUserFunc.php` reads the FlexForm through the Record API (the page field uses `relationship = manyToOne`), queries the database and renders a Fluid view itself.
+  - **dataProcessing (TYPO3 14):** only TypoScript in `Configuration/TypoScript/Setup/Contentelements.typoscript` – the core processors `database-query` (FlexForm values via getText `flexform:`, sorting whitelisted with `CASE`) and `record-transformation`.
+  - **Pagination – the part the core has no configuration for:** `Classes/DataProcessing/PaginationProcessor.php` (identifier `cozy-backend/pagination`) wraps the core `SlidingWindowPagination`; both variants share `Classes/Pagination/ContentElementPagination.php` and the component `molecules.pagination`.
+  - The sorting options come from an items processor (`Classes/Processors/SortingItemsProcessor.php`).
 
 **Layout variants without a new content element**
 - *See it:* *Text & Media*, field *Layout*: "Tolles Layout", "Super Layout", "Ganz anderes Layout" render completely different markup.

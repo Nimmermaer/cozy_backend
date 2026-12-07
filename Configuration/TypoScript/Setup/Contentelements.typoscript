@@ -24,4 +24,40 @@ tt_content {
       }
     }
   }
+
+  // The same list without USER: core processors plus one small processor for the pagination.
+  // FlexForm values are read with getText "flexform:"; the sorting is whitelisted with CASE.
+  cozybackend_list_dataprocessing =< lib.contentElement
+  cozybackend_list_dataprocessing {
+    templateName = ElementListProcessing
+    dataProcessing {
+      10 = database-query
+      10 {
+        table = tt_content
+        // Selected page; without a page the current page is used
+        pidInList.data = flexform:pi_flexform:settings.singlePid
+        orderBy.cObject = CASE
+        orderBy.cObject {
+          key.data = flexform:pi_flexform:settings.sorting
+          default = TEXT
+          default.value = sorting
+          crdate = TEXT
+          crdate.value = crdate
+          header = TEXT
+          header.value = header
+        }
+        as = elements
+        dataProcessing {
+          10 = record-transformation
+        }
+      }
+
+      20 = cozy-backend/pagination
+      20 {
+        variable = elements
+        itemsPerPage = 3
+        maximumNumberOfLinks = 5
+      }
+    }
+  }
 }

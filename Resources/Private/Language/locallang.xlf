@@ -34,6 +34,12 @@
       <trans-unit id="tt_content.cozy_backend_list.description">
         <source>gibt alle gepflegten Elemente aus</source>
       </trans-unit>
+      <trans-unit id="tt_content.cozybackend_list_dataprocessing">
+        <source>Element Liste (dataProcessing)</source>
+      </trans-unit>
+      <trans-unit id="tt_content.cozybackend_list_dataprocessing.description">
+        <source>Die Element Liste ohne USER: core-Processors database-query und record-transformation plus Pagination</source>
+      </trans-unit>
       <trans-unit id="tt_content.cozy_backend_list">
         <source>Element Liste</source>
       </trans-unit>
