@@ -16,9 +16,9 @@
                 </div>
 
                 <div class="col-lg-6">
-                    <h2 class="fw-bold mb-3">{data.header}</h2>
+                    <h2 class="fw-bold mb-3">{record -> f:render.text(field: 'header')}</h2>
 
-                    <f:format.html>{data.bodytext}</f:format.html>
+                    {record -> f:render.text(field: 'bodytext')}
 
                     <f:if condition="{data.header_link}">
                         <div class="mt-3">

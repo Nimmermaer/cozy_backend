@@ -9,12 +9,12 @@
         <section class="row g-4 g-lg-5 align-items-start">
             <div class="col-12 col-lg-6">
                 <div class="text-content p-2">
-                    <f:format.html>{data.bodytext}</f:format.html>
+                    {record -> f:render.text(field: 'bodytext')}
                 </div>
             </div>
             <div class="col-12 col-lg-6">
                 <div class="text-content p-2 border-start-lg ps-lg-4">
-                    <f:format.html>{data.alternative_bodytext}</f:format.html>
+                    {record -> f:render.text(field: 'alternative_bodytext')}
                 </div>
             </div>
         </section>

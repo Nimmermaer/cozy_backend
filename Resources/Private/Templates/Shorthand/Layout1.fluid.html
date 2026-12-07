@@ -17,10 +17,10 @@
 
                 <div class="col-lg-6 d-flex align-items-center">
                     <div class="p-4 p-md-5">
-                        <h2 class="display-5 fw-bold mb-4">{data.header}</h2>
+                        <h2 class="display-5 fw-bold mb-4">{record -> f:render.text(field: 'header')}</h2>
 
                         <div class="mb-4">
-                            <f:format.html>{data.bodytext}</f:format.html>
+                            {record -> f:render.text(field: 'bodytext')}
                         </div>
 
                         <f:if condition="{data.header_link}">
